@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voltra - Gaming Headsets</title>
+    <link rel="stylesheet" href="Home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Voltra Tech</h1>
+            </div>
+    </header>
+
+    <main class="container product-listing">
+        <aside class="sidebar">
+            <h2>Selected Filters</h2>
+            <div class="selected-filters-display">
+                <button class="clear-all">Clear All</button>
+            </div>
+
+            <div class="filter-group text-input-filter-group">
+                <h3 class="filter-title">Price <i class="fas fa-chevron-up"></i></h3>
+                <div class="filter-content price-input-content" style="display: block;">
+                    <div class="price-inputs-container">
+                        <div class="price-input-wrapper">
+                            <label for="minPrice">Start Price ($)</label>
+                            <input type="number" id="minPrice" class="price-text-input" min="0" max="350" value="0" step="10" placeholder="Min">
+                        </div>
+                        
+                        <div class="price-input-wrapper">
+                            <label for="maxPrice">End Price ($)</label>
+                            <input type="number" id="maxPrice" class="price-text-input" min="0" max="350" value="350" step="10" placeholder="Max">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group collapsible">
+                <h3 class="filter-title">Brand <i class="fas fa-chevron-down"></i></h3>
+                <div class="filter-content">
+                    <label><input type="checkbox" data-filter-type="brand" value="steelseries"> SteelSeries</label>
+                    <label><input type="checkbox" data-filter-type="brand" value="razer"> Razer</label>
+                    <label><input type="checkbox" data-filter-type="brand" value="logitech"> Logitech</label>
+                    <label><input type="checkbox" data-filter-type="brand" value="hyperx"> HyperX</label>
+                    <label><input type="checkbox" data-filter-type="brand" value="astro"> Astro</label>
+                </div>
+            </div>
+
+            <div class="filter-group collapsible">
+                <h3 class="filter-title">Connection <i class="fas fa-chevron-down"></i></h3>
+                <div class="filter-content">
+                    <label><input type="checkbox" data-filter-type="connection" value="wired"> Wired (3.5mm)</label>
+                    <label><input type="checkbox" data-filter-type="connection" value="wireless24"> Wireless (2.4GHz)</label>
+                    <label><input type="checkbox" data-filter-type="connection" value="bluetooth"> Bluetooth</label>
+                </div>
+            </div>
+
+            <div class="filter-group collapsible">
+                <h3 class="filter-title">Platform <i class="fas fa-chevron-down"></i></h3>
+                <div class="filter-content">
+                    <label><input type="checkbox" data-filter-type="platform" value="pc"> PC Only</label>
+                    <label><input type="checkbox" data-filter-type="platform" value="ps"> PlayStation</label>
+                    <label><input type="checkbox" data-filter-type="platform" value="xbox"> Xbox</label>
+                    <label><input type="checkbox" data-filter-type="platform" value="multi"> Multi-Platform</label>
+                </div>
+            </div>
+
+            <div class="filter-group collapsible">
+                <h3 class="filter-title">Mic Type <i class="fas fa-chevron-down"></i></h3>
+                <div class="filter-content">
+                    <label><input type="checkbox" data-filter-type="mic" value="retractable"> Retractable</label>
+                    <label><input type="checkbox" data-filter-type="mic" value="detachable"> Detachable</label>
+                    <label><input type="checkbox" data-filter-type="mic" value="flipmute"> Flip-to-Mute</label>
+                </div>
+            </div>
+            
+        </aside>
+
+        <section class="product-grid">
+            <div class="product-grid-header">
+                <h2>Gaming Headsets (8)</h2>
+                <p>Voltra Exclusive Offers <i class="fas fa-info-circle"></i></p>
+                <div class="sort-options">
+                    </div>
+            </div>
+
+            <div class="products-list">
+                
+                <div class="product-card" data-connection="wireless24" data-platform="multi" data-mic="retractable" data-price="249.99" data-brand="steelseries">
+                    <span class="best-seller">Pro Gaming</span>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://via.placeholder.com/200x150/000080/FFFFFF?text=SteelSeries+Pro" alt="SteelSeries Arctis Pro">
+                    <div class="product-details">
+                        <div class="specs">
+                            <span class="spec-tag">Wireless</span><span class="spec-tag">PC/PS</span><span class="spec-tag">Hi-Res Audio</span>
+                        </div>
+                        <p class="brand">SteelSeries</p>
+                        <h3 class="product-name">Arctis Nova Pro Wireless - ANC</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> (890)
+                        </div>
+                        <p class="price">$249<sup>99</sup></p>
+                        <p class="shipping">Free 2-Day Shipping</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-connection="wired" data-platform="pc" data-mic="detachable" data-price="99.99" data-brand="razer">
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://via.placeholder.com/200x150/00FF00/000000?text=Razer+BlackShark" alt="Razer BlackShark V2">
+                    <div class="product-details">
+                        <div class="specs">
+                            <span class="spec-tag">Wired</span><span class="spec-tag">PC</span><span class="spec-tag">THX Audio</span>
+                        </div>
+                        <p class="brand">Razer</p>
+                        <h3 class="product-name">BlackShark V2 Pro - Esports Edition</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> (450)
+                        </div>
+                        <p class="price">$99<sup>99</sup></p>
+                        <p class="shipping">Arrives Tomorrow</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-connection="wired" data-platform="multi" data-mic="detachable" data-price="69.99" data-brand="hyperx">
+                    <span class="best-seller">Budget Pick</span>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://via.placeholder.com/200x150/B0C4DE/000000?text=HyperX+Cloud" alt="HyperX Cloud II">
+                    <div class="product-details">
+                        <div class="specs">
+                            <span class="spec-tag">Wired</span><span class="spec-tag">Multi</span><span class="spec-tag">Comfort</span>
+                        </div>
+                        <p class="brand">HyperX</p>
+                        <h3 class="product-name">Cloud Alpha S - Durable Comfort</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> (1,700)
+                        </div>
+                        <p class="price">$69<sup>99</sup></p>
+                        <p class="shipping">Standard Shipping (3-4 days)</p>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-connection="wireless24" data-platform="ps" data-mic="flipmute" data-price="129.99" data-brand="logitech">
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://via.placeholder.com/200x150/800080/FFFFFF?text=Logitech+G733" alt="Logitech G733">
+                    <div class="product-details">
+                        <div class="specs">
+                            <span class="spec-tag">Wireless</span><span class="spec-tag">PS5</span><span class="spec-tag">Lightsync RGB</span>
+                        </div>
+                        <p class="brand">Logitech</p>
+                        <h3 class="product-name">G733 LIGHTSPEED Wireless - Lightweight</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i> (420)
+                        </div>
+                        <p class="price">$129<sup>99</sup></p>
+                        <p class="shipping">Free Shipping</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-connection="wireless24" data-platform="xbox" data-mic="flipmute" data-price="299.99" data-brand="astro">
+                    <span class="best-seller">New Arrival</span>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://via.placeholder.com/200x150/006400/FFFFFF?text=Astro+A50" alt="Astro A50">
+                    <div class="product-details">
+                        <div class="specs">
+                            <span class="spec-tag">Wireless</span><span class="spec-tag">Xbox</span><span class="spec-tag">Charging Base</span>
+                        </div>
+                        <p class="brand">Astro</p>
+                        <h3 class="product-name">Astro A50 X - HDMI Pass-Through</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> (89)
+                        </div>
+                        <p class="price">$299<sup>99</sup></p>
+                        <p class="shipping">Arrives in 1 day</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-connection="bluetooth" data-platform="multi" data-mic="retractable" data-price="199.99" data-brand="steelseries">
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://via.placeholder.com/200x150/FF4500/FFFFFF?text=SteelSeries+Arctis+7" alt="SteelSeries Arctis 7">
+                    <div class="product-details">
+                        <div class="specs">
+                            <span class="spec-tag">Bluetooth</span><span class="spec-tag">Mobile</span><span class="spec-tag">Dual Audio</span>
+                        </div>
+                        <p class="brand">SteelSeries</p>
+                        <h3 class="product-name">Arctis 7+ Dual Wireless - Mobile Ready</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i> (211)
+                        </div>
+                        <p class="price">$199<sup>99</sup></p>
+                        <p class="shipping">Free 2-Day Shipping</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-connection="wired" data-platform="multi" data-mic="flipmute" data-price="39.99" data-brand="razer">
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://via.placeholder.com/200x150/ADD8E6/000000?text=Razer+Kraken" alt="Razer Kraken X">
+                    <div class="product-details">
+                        <div class="specs">
+                            <span class="spec-tag">Wired</span><span class="spec-tag">Lightweight</span><span class="spec-tag">Basic</span>
+                        </div>
+                        <p class="brand">Razer</p>
+                        <h3 class="product-name">Kraken X - Console & PC Essential</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> (980)
+                        </div>
+                        <p class="price">$39<sup>99</sup></p>
+                        <p class="shipping">Free Shipping</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-connection="wired" data-platform="xbox" data-mic="detachable" data-price="159.99" data-brand="astro">
+                    <span class="best-seller">Clearance</span>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://via.placeholder.com/200x150/B8860B/FFFFFF?text=Astro+A40" alt="Astro A40">
+                    <div class="product-details">
+                        <div class="specs">
+                            <span class="spec-tag">Wired</span><span class="spec-tag">Xbox</span><span class="spec-tag">MixAmp Ready</span>
+                        </div>
+                        <p class="brand">Astro</p>
+                        <h3 class="product-name">Astro A40 TR Headset + MixAmp</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> (602)
+                        </div>
+                        <p class="price">$159<sup>99</sup></p>
+                        <p class="shipping">Arrives Tomorrow</p>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+    </main>
+    
+    <script src="Home.js"></script>
+</body>
+</html>

@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Voltra | Tech & Gadgets Store" data-es="Voltra | Tienda de Tecnología y Gadgets">Voltra | Tech & Gadgets Store</title>
+    
+   
+    <style>
+        /* Define color variables for consistency */
+        :root {
+            --color-dark-bg: #0f172a; /* Slate 900 */
+            --color-dark-surface: #1e293b; /* Slate 800 */
+            --color-primary-blue: #3b82f6; /* Blue 500 */
+            --color-secondary-orange: #f97316; /* Orange 500 */
+            --color-text-light: #f1f5f9; /* Slate 100 */
+        }
+
+        /* Base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-dark-bg);
+            color: var(--color-text-light);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--color-dark-surface);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Updated Logo Styles - Inherits from user-provided CSS */
+        .logo {
+            flex-shrink: 0;
+            /* Resetting old text styles */
+            font-size: 0; 
+            line-height: 0;
+        }
+        .logo-image {
+            height: 60px; /* INCREASED SIZE: From 30px to 48px */
+            width: 150px;  /* NEW: Set fixed width to match height */
+       /* NEW: Makes the image circular */
+            object-fit: cover; /* Ensures the image covers the circle without distortion */
+  
+            padding: 2px;
+        }
+
+        /* Search Bar */
+        .search-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 2rem;
+            background-color: #334155; /* Slate 700 */
+            border-radius: 0.5rem;
+            overflow: hidden;
+            height: 40px;
+        }
+        @media (max-width: 768px) {
+            .search-container { display: none; }
+        }
+
+        .search-input {
+            flex-grow: 1;
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--color-text-light);
+            outline: none;
+        }
+
+        .search-button {
+            background-color: var(--color-primary-blue);
+            color: white;
+            padding: 0 1rem;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+        .search-button:hover { background-color: #2563eb; /* Blue 600 */ }
+
+
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .nav-link {
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: color 0.2s;
+        }
+        .nav-link:hover { color: var(--color-primary-blue); }
+
+        .cart {
+            font-weight: 700;
+            color: #fcd34d; /* Amber 300 */
+        }
+
+        /* Dropdown Base Styles (Used for Language and Account) */
+        .dropdown-container {
+            position: relative;
+            z-index: 30;
+        }
+
+        /* Account Button Specific Styling */
+        .account-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 9999px; /* Full rounded */
+            transition: background-color 0.2s;
+            color: var(--color-text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .account-btn:hover { background-color: var(--dark-card); }
+        
+        /* Account Dropdown specific width */
+        .account-modal {
+            min-width: 300px;
+            right: -10px; /* Adjust slightly for better alignment with the icon */
+        }
+        
+        /* Hide element utility */
+        .hidden { display: none !important; }
+        .dropdown-trigger {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .dropdown-trigger:hover { background-color: #334155; /* Slate 700 */ }
+
+        .flag-icon {
+            width: 1.25rem;
+            height: 0.875rem;
+            border-radius: 2px;
+            margin-right: 0.25rem;
+        }
+
+        .modal-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.75rem;
+            background-color: var(--color-dark-surface);
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            border: 1px solid #334155;
+            min-width: 280px;
+            z-index: 40;
+        }
+
+        /* Account Button Specific Styling */
+        .account-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 9999px; /* Full rounded */
+            transition: background-color 0.2s;
+            color: var(--color-text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .account-btn:hover { background-color: #334155; }
+        
+        /* Account Dropdown specific width */
+        .account-modal {
+            min-width: 300px;
+            right: -10px; /* Adjust slightly for better alignment with the icon */
+        }
+        
+        /* Hide element utility */
+        .hidden { display: none !important; }
+
+        /* Slider Styles */
+        #highlight-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slider-item {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .slider-image {
+            width: 100%;
+            height: 400px; /* Fixed height for visual consistency */
+            object-fit: cover;
+            display: block;
+        }
+
+        .slider-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay */
+        }
+
+        .slider-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .slider-content p {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 10;
+            transition: background 0.3s;
+        }
+        .slider-nav:hover { background: rgba(0, 0, 0, 0.8); }
+        #prev-slide { left: 1rem; }
+        #next-slide { right: 1rem; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .dot.active { background-color: white; }
+
+        /* General Section & Card Styles */
+        .section {
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 1rem;
+        }
+        .section-primary {
+            background-color: var(--color-dark-surface);
+        }
+        .section-accent {
+            background-color: #1f2d40; /* Slightly lighter surface for accent */
+        }
+
+        .heading-xl {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid var(--color-primary-blue);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        .heading-lg {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #475569; /* Slate 600 */
+            padding-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--color-primary-blue);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .scroll-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 1.5rem;
+            padding-bottom: 1rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-primary-blue) transparent;
+        }
+
+        /* Category Card Styles (Used for the remaining sections) */
+        .category-card {
+            min-width: 280px;
+            max-width: 280px;
+            height: 350px; /* Increased height for better visual impact */
+            background-color: #334155; /* Slate 700 */
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative; /* Needed for text overlay */
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .category-card-inner {
+            position: relative;
+            height: 100%;
+            width: 100%;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .category-content-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 1rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0));
+            color: white;
+            /* Ensure content is always visible */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            height: 100%;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem; /* Larger font for impact */
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.25rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+        }
+
+        .category-card p {
+            font-size: 0.875rem;
+            color: #ccc;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Specific styles for the "accent" category cards, e.g., Home & Kitchen */
+        .category-card.accent {
+            height: 300px; 
+            min-width: 280px;
+            max-width: 280px;
+            background-color: #1e293b; /* Reset to primary surface for consistency */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        .category-card.accent img {
+            height: 100%;
+        }
+
+        .category-card.accent h3 {
+            color: var(--color-secondary-orange);
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-shadow: none;
+        }
+        .category-card.accent p {
+             text-shadow: none;
+        }
+        .category-card.accent .category-content-overlay {
+            height: auto;
+            position: static;
+            background: none;
+            padding: 0.75rem;
+        }
+        
+        .action-button {
+            display: block;
+            width: fit-content;
+            margin-top: 2rem;
+            margin-left: auto;
+            margin-right: auto;
+            background-color: var(--color-primary-blue);
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .action-button:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .grid-layout-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        @media (max-width: 1024px) {
+            .grid-layout-2 { grid-template-columns: 1fr; }
+        }
+
+        .grid-layout-3-md {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        @media (max-width: 1024px) {
+            .grid-layout-3-md { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+            .grid-layout-3-md { grid-template-columns: 1fr; }
+        }
+        
+
+        .nested-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+        @media (max-width: 768px) {
+            .nested-grid-3 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .inner-card {
+            background-color: #334155;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+        .inner-card img { border-radius: 0.25rem; }
+
+        .product-link-card {
+            min-width: 140px;
+            text-align: center;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .product-link-card img {
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8; /* Slate 400 */
+            font-size: 0.875rem;
+            margin-top: 2rem;
+        }
+
+        /* Language Dropdown Custom Styles */
+        .lang-option-label {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .lang-option-label:hover {
+            background-color: #334155;
+        }
+        .lang-radio {
+            accent-color: var(--color-primary-blue);
+        }
+
+        /* Highlighted link styles for section links - Only keeping general style */
+        .highlighted-link {
+            cursor: pointer;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-decoration: none; /* Remove underline for link-like span look */
+            color: inherit; /* Inherit color unless hovered */
+        }
+
+        .highlighted-link:hover {
+            color: #ffffff; /* text turns white */
+        }
+        .product-link-card {
+            flex-shrink: 0;
+            width: 8rem; /* w-32 */
+            text-align: center;
+        }
+        .product-link-card img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-md);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            margin-bottom: 0.5rem;
+            transition: transform 300ms;
+            border: 2px solid rgba(0, 184, 212, 0.5);
+        }
+        .product-link-card img:hover {
+            transform: scale(1.05);
+        }
+        .product-link-card p {
+            font-size: 0.75rem;
+            color: var(--color-primary-blue);
+        }
+
+
+        /* Grid Layouts */
+        .grid-layout-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem; /* gap-8 */
+        }
+        @media (min-width: 1024px) {
+            .grid-layout-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .grid-layout-3-md {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem; /* gap-6 */
+        }
+        @media (min-width: 768px) {
+            .grid-layout-3-md {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .nested-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem; /* gap-4 */
+        }
+        @media (min-width: 640px) {
+            .nested-grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Inner Grid Cards */
+        .inner-card {
+            background-color: var(--color-dark-card);
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            transition: background-color 150ms;
+        }
+        .inner-card:hover {
+            background-color: #4b5563; /* Gray 600 */
+        }
+        .inner-card img {
+            width: 100%;
+            height: 10rem;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+        .inner-card p {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+
+        /* Action Button */
+        .action-button {
+            margin-top: 1.5rem;
+            background-color: var(--color-secondary-orange);
+            color: var(--color-dark-bg);
+            font-weight: 700;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 150ms;
+            border: none;
+            cursor: pointer;
+        }
+        .action-button:hover {
+            background-color: #e68a00; /* Darker orange */
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+            color: var(--color-text-muted);
+            border-top: 1px solid #374151;
+            margin-top: 2rem;
+        }
+
+        /* Modal Styles (Simulated Alert) */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            opacity: 1;
+            transition: opacity 300ms;
+        }
+        .modal-overlay.fade-out {
+            opacity: 0;
+        }
+        .modal-content {
+            background-color: var(--color-dark-surface);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            max-width: 28rem; /* max-w-sm */
+            width: 90%;
+            border: 2px solid var(--color-primary-blue);
+            transform: scale(1);
+            transition: transform 300ms;
+        }
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-primary-blue);
+            margin-bottom: 0.75rem;
+        }
+        .modal-message {
+            color: #d1d5db; /* gray-300 */
+            margin-bottom: 1rem;
+        }
+        .modal-close-btn {
+            width: 100%;
+            background-color: var(--color-secondary-orange);
+            color: #1f2937; /* gray-900 */
+            padding: 0.5rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            transition: background-color 150ms;
+            border: none;
+            cursor: pointer;
+        }
+        .modal-close-btn:hover {
+            background-color: #e68a00;
+}
+
+        #audio-immersion-text {
+            cursor: pointer;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        #audio-immersion-text:hover {
+            color: #ffffff; /* text turns white */
+            background-color: #0077ff; /* blue highlight */
+        }
+        
+        #mechanical-keys-text {
+            cursor: pointer;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        #mechanical-keys-text:hover {
+            color: #ffffff;
+            background-color: #ff6600; /* orange highlight for keys */
+        }
+        
+
+        #ultrawide-display-text {
+            cursor: pointer;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        #ultrawide-display-text:hover {
+            color: #fff;
+            background-color: #00cc99; /* teal highlight */
+        }
+        
+        #streaming-cam-text {
+            cursor: pointer;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        #streaming-cam-text:hover {
+            color: #fff;
+            background-color: #cc0000; /* red highlight for camera */
+        }
+        
+        
+        /* Removed gaming-specific hover colors */
+
+    </style>
+<header class="header">
+    <div class="container header-content">
+        <div class="logo">
+            <img src="https://placehold.co/100x40/0077c9/ffffff?text=VOLTRA" 
+                 alt="Voltra Tech Logo - Lightning Bolt" 
+                 class="logo-image" 
+            >
+        </div>
+        
+        <div class="search-container">
+            <input type="text" 
+                   id="search-input"
+                   data-en-placeholder="Search tech, gadgets, components, and more..." 
+                   data-es-placeholder="Buscar tecnología, gadgets, componentes y más..."
+                   placeholder="Search tech, gadgets, components, and more..." 
+                   class="search-input">
+            
+            <button id="search-button" 
+                    aria-label="Search"
+                    class="search-button"
+                    onclick="showModal('Search Action', 'You searched for: ' + (document.getElementById('search-input').value || 'an empty query'))">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </button>
+        </div>
+
+        <nav class="nav-menu">
+            
+            <!-- Language Dropdown -->
+            <div class="dropdown-container">
+                <button id="lang-dropdown-trigger" class="dropdown-trigger" aria-expanded="false" aria-controls="lang-modal">
+                    <img src="https://flagcdn.com/us.svg" id="current-flag" class="flag-icon" alt="US Flag">
+                    <span id="current-lang-code">EN</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16" style="margin-left: 0.25rem;">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+
+                <div id="lang-modal" class="modal-dropdown hidden" onclick="event.stopPropagation()">
+                    <p class="font-bold text-sm mb-3" data-en="Change language" data-es="Cambiar idioma">Change language <a href="#" class="text-primary-blue hover:underline font-normal text-xs ml-1" data-en="Learn more" data-es="Saber más" style="font-weight: 400; font-size: 0.75rem; margin-left: 0.25rem; color: var(--color-primary-blue);">Learn more</a></p>
+
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label class="lang-option-label">
+                            <input type="radio" name="language" value="en" class="lang-radio" data-flag="us" checked>
+                            <span style="margin-left: 0.5rem; font-size: 0.875rem;">English - EN</span>
+                        </label>
+                        <label class="lang-option-label">
+                            <input type="radio" name="language" value="es" class="lang-radio" data-flag="es">
+                            <span style="margin-left: 0.5rem; font-size: 0.875rem;">español - ES</span>
+                        </label>
+                        <label class="lang-option-label" style="opacity: 0.5;">
+                            <input type="radio" name="language" value="ar" class="lang-radio lang-radio-disabled" disabled>
+                            <span style="margin-left: 0.5rem; font-size: 0.875rem;">العربية - AR</span>
+                        </label>
+                        <label class="lang-option-label" style="opacity: 0.5;">
+                            <input type="radio" name="language" value="de" class="lang-radio lang-radio-disabled" disabled>
+                            <span style="margin-left: 0.5rem; font-size: 0.875rem;">Deutsch - DE</span>
+                        </label>
+                        <label class="lang-option-label" style="opacity: 0.5;">
+                            <input type="radio" name="language" value="zh" class="lang-radio lang-radio-disabled" disabled>
+                            <span style="margin-left: 0.5rem; font-size: 0.875rem;">中文 (简体) - ZH</span>
+                        </label>
+                    </div>
+
+                    <div style="border-top: 1px solid #334155; margin: 0.75rem 0;"></div>
+
+                    <p class="font-bold text-sm mb-3" data-en="Change currency" data-es="Cambiar moneda">Change currency <a href="#" class="text-primary-blue hover:underline font-normal text-xs ml-1" data-en="Learn more" data-es="Saber más" style="font-weight: 400; font-size: 0.75rem; margin-left: 0.25rem; color: var(--color-primary-blue);">Learn more</a></p>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: 0.875rem;">
+                        <span data-en="$ - USD US Dollar" data-es="$ - Dólar Estadounidense">$ - USD US Dollar</span>
+                        <a href="#" style="color: var(--color-primary-blue);" data-en="Change" data-es="Cambiar">Change</a>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem;">
+                        <img src="https://flagcdn.com/us.svg" class="flag-icon" alt="US Flag" style="height: 0.875rem; width: 1.25rem;">
+                        <p data-en="You are shopping on " data-es="Estás comprando en ">You are shopping on <span style="font-weight: 600;">Voltra.com</span></p>
+                    </div>
+                    <a href="#" style="color: var(--color-primary-blue); font-size: 0.875rem; margin-top: 0.75rem; display: block;" data-en="Change country/region." data-es="Cambiar país/región.">Change country/region.</a>
+                </div>
+            </div>
+
+            <!-- Cart Link -->
+            <a href="#" class="nav-link" onclick="showModal('Shopping Cart', 'Your cart contains 3 items. Ready to checkout?')">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span class="cart hidden md:inline" data-en="Cart" data-es="Cesta">Cart</span> (3)
+            </a>
+
+            <!-- Account Dropdown -->
+            <div class="dropdown-container">
+                <button id="account-dropdown-trigger" class="account-btn" aria-expanded="false" aria-controls="account-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="28" height="28">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.51 0 4.869.756 6.879 2.014M12 12a4 4 0 100-8 4 4 0 000 8zm-2 10h4" />
+                    </svg>
+                </button>
+
+                <div id="account-modal" class="modal-dropdown account-modal hidden" onclick="event.stopPropagation()">
+                    <div class="flex items-center space-x-4 border-b border-gray-700 pb-4 mb-4">
+                        <div class="h-10 w-10 bg-gray-600 rounded-full flex items-center justify-center text-xl font-bold text-gray-200">U</div>
+                        <div>
+                            <p class="font-semibold text-lg" data-en="Welcome, User" data-es="Bienvenido, Usuario">Welcome, User</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col space-y-2 text-sm">
+                        <a href="#" class="nav-link hover:text-blue-400 transition" data-en="My Orders" data-es="Mis Pedidos">My Orders</a>
+                        <a href="#" class="nav-link hover:text-blue-400 transition" data-en="Account Settings" data-es="Configuración de Cuenta">Account Settings</a>
+                        <a href="#" class="nav-link hover:text-blue-400 transition" data-en="Wishlist" data-es="Lista de Deseos">Wishlist</a>
+                    </div>
+                    
+                    <button onclick="showModal('Logout', 'You have been securely logged out.')"
+                            class="w-full mt-4 py-2 text-sm font-semibold rounded-md transition" 
+                            style="background-color: #ef4444; color: white;" 
+                            data-en="Sign Out" data-es="Cerrar Sesión">
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+
+        </nav>
+    </div>
+</header>
+
+    <main class="container">
+
+        <!-- Highlight Slider Component -->
+    <div id="highlight-slider">
+        <div class="slider-wrapper" id="slider-wrapper">
+            
+            <!-- Slide 1: Primary Promotion -->
+            <div class="slider-item">
+                <img class="slider-image" src="https://placehold.co/1000x400/00B8D4/111111?text=40%25+OFF+CYBER+DEALS" alt="Cyber Sale Event Banner">
+                <div class="slider-content">
+                    <h2 class="text-white">New Arrivals!</h2>
+                    <p>The latest tech gadgets are here, featuring faster chips and improved design.</p>
+                    <button onclick="simulateAction('New Arrivals')" class="bg-white text-gray-900 font-bold py-3 px-6 rounded-full shadow-lg transition duration-300 hover:bg-gray-200">
+                        Shop Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slide 2: Home Appliance Feature -->
+            <div class="slider-item">
+                <img class="slider-image" src="https://placehold.co/1000x400/FF9900/111111?text=SMART+HOME+DEVICES" alt="Smart Home Devices Banner">
+                <div class="slider-content">
+                    <h2 class="text-white">Smart Home Revolution</h2>
+                    <p>Automate your life with the next generation of connected devices and appliances.</p>
+                    <button onclick="simulateAction('Smart Home Revolution')" class="bg-white text-gray-900 font-bold py-3 px-6 rounded-full shadow-lg transition duration-300 hover:bg-gray-200">
+                        Explore Collection
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slide 3: Gaming Launch -->
+            <div class="slider-item">
+                <img class="slider-image" src="https://placehold.co/1000x400/5C6AC4/111111?text=HIGH-FIDELITY+GAMING" alt="High-Fidelity Gaming Banner">
+                <div class="slider-content">
+                    <h2 class="text-white">Ultimate Gaming Gear</h2>
+                    <p>Unleash peak performance with high refresh rate monitors and mechanical keyboards.</p>
+                    <button onclick="simulateAction('Ultimate Gaming Gear')" class="bg-white text-gray-900 font-bold py-3 px-6 rounded-full shadow-lg transition duration-300 hover:bg-gray-200">
+                        View Deals
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button id="prev-slide" class="slider-nav" aria-label="Previous slide">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button id="next-slide" class="slider-nav" aria-label="Next slide">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <!-- Dots Indicator -->
+        <div class="slider-dots" id="slider-dots">
+            <!-- Dots will be generated by JavaScript -->
+        </div>
+    </div>
+    
+    <!-- Custom Modal/Message Box (Replaces alert()) -->
+    <div id="custom-modal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-50 transition-opacity duration-300 opacity-0">
+        <div class="bg-gray-800 p-8 rounded-lg shadow-xl max-w-sm w-full text-white transform transition-transform duration-300 scale-95">
+            <h4 class="text-xl font-bold mb-4 text-center text-cyan-400" id="modal-title"></h4>
+            <p class="mb-6 text-gray-300 text-center" id="modal-message"></p>
+            <button onclick="closeModal()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2 rounded-lg transition duration-200">
+                Got it!
+            </button>
+        </div>
+    </div>
+
+    <!-- The Gaming & Streaming Gear section has been removed here. -->
+    <section class="section section-primary" style="padding: 2rem;">
+        <h2 class="heading-xl" data-en="Gaming & Streaming Gear" data-es="Equipos de Gaming y Streaming">Gaming & Streaming Gear</h2>
+        <p class="badge" data-en="Boost your setup with new arrivals!" data-es="¡Mejora tu equipo con las novedades!">
+            Boost your setup with new arrivals!
+        </p>
+
+        <div class="scroll-container">
+            <div class="category-card" id="audio-immersion-card">
+                <img src="aec50d21b4ee676d7235c7d050a7a637.jpg" alt="Gaming Headset">
+                <div style="padding: 0.75rem;">
+                    <h3 id="audio-immersion-text" 
+                        data-en="Audio Immersion" 
+                        data-es="Inmersión de Audio">
+                        Audio Immersion
+                    </h3>
+                    <p data-en="Hear every enemy approach." data-es="Escucha cada acercamiento.">
+                        Hear every enemy approach.
+                    </p>
+                </div>
+            </div>                
+            <div class="category-card" id="mechanical-keys-card">
+                <img src="e30c322f31d60ba091f57caff1ec6e8c.jpg" alt="Mechanical Keyboard">
+                <div style="padding: 0.75rem;">
+                    <h3 id="mechanical-keys-text" 
+                        data-en="Mechanical Keys" 
+                        data-es="Teclas Mecánicas">
+                        Mechanical Keys
+                    </h3>
+                    <p data-en="Experience precision typing." data-es="Experimenta una escritura precisa.">
+                        Experience precision typing.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="category-card" id="ultrawide-display-card">
+                <img src="76b0dc85728b7a9b499b95521d936c80.jpg" alt="Ultrawide Monitor">
+                <div style="padding: 0.75rem;">
+                    <h3 id="ultrawide-display-text" 
+                        data-en="Ultrawide Display" 
+                        data-es="Pantalla Ultrapanorámica">
+                        Ultrawide Display
+                    </h3>
+                    <p data-en="Expand your vision." data-es="Expande tu visión.">
+                        Expand your vision.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="category-card" id="streaming-cam-card">
+                <img src="3c1e636add78479140560595a2f2120f.jpg" alt="4K Streaming Camera">
+                <div style="padding: 0.75rem;">
+                    <h3 id="streaming-cam-text" 
+                        data-en="4K Streaming Cam" 
+                        data-es="Cámara de Streaming 4K">
+                        4K Streaming Cam
+                    </h3>
+                    <p data-en="Stream in stunning clarity." data-es="Transmite con una claridad impresionante.">
+                        Stream in stunning clarity.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <button id="view-kitchen-btn" class="action-button" data-en="Shop all Gaming Gear" data-es="Comprar todo Gaming">
+            Shop all Gaming Gear
+        </button>
+    </section>
+
+    <section style="margin-bottom: 2rem;">
+        <div class="grid-layout-2">
+            
+            <div class="section" style="padding: 1.5rem; border: 1px solid #374151;">
+                <h3 class="heading-lg" style="border-bottom: none; margin-bottom: 1rem;" data-en="Budget Tech & Accessories" data-es="Tecnología y Accesorios Económicos">Budget Tech & Accessories</h3>
+                <div class="nested-grid-3">
+                    <div class="inner-card">
+                        <img src="9452689f07b39335e99c7f236b600ee9.jpg"  style="margin: auto; display: block; margin-bottom: 0.5rem;" alt="USB-C Hub">
+                        <p>USB-C Hubs</p>
+                    </div>
+                    <div class="inner-card">
+                        <img src="6c1c85a7b8d0ea4e26a32e8cfc69b7f4.jpg" width="60" height="60" style="margin: auto; display: block; margin-bottom: 0.5rem;" alt="Wall Charger">
+                        <p>GaN Chargers</p>
+                    </div>
+                    <div class="inner-card">
+                        <img src="4258ed88e0d4a6af7d6ccc58782c41b8.jpg" width="60" height="60" style="margin: auto; display: block; margin-bottom: 0.5rem;" alt="RGB Mousepad">
+                        <p>RGB Mousepads</p>
+                    </div>
+                    <div class="inner-card">
+                        <img src="fbe99358c2fcda29217a27f8dcb4045a.jpg" width="60" height="60" style="margin: auto; display: block; margin-bottom: 0.5rem;" alt="Cable">
+                        <p>Braided Cables</p>
+                    </div>
+                    <div class="inner-card">
+                        <img src="d1aba0fdb84351c40b3b370a03cf6759.jpg" width="60" height="60" style="margin: auto; display: block; margin-bottom: 0.5rem;" alt="Laptop Stand">
+                        <p>Laptop Stands</p>
+                    </div>
+                    <div class="inner-card">
+                        <img src="0a9ba49f22a51f1fe98819efbe96da98.jpg" width="60" height="60" style="margin: auto; display: block; margin-bottom: 0.5rem;" alt="Storage Drive">
+                        <p>External SSDs</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section" style="padding: 1.5rem; border: 1px solid #374151;">
+                <h3 class="heading-lg" style="border-bottom: none; margin-bottom: 1rem;" data-en="Emerging Tech Trends" data-es="Tendencias Tecnológicas Emergentes">Emerging Tech Trends</h3>
+                <div class="nested-grid-3">
+                    <div class="inner-card">
+                        <img src="https://placehold.co/100x100/00E5FF/111111?text=AI" width="60" height="60" style="margin: auto; display: block; margin-bottom: 0.5rem;" alt="AI Trend">
+                        <p>AI Integration</p>
+                    </div>
+                    <div class="inner-card">
+                        <img src="https://placehold.co/100x100/FF8A80/111111?text=VR" width="60" height="60" style="margin: auto; display: block; margin-bottom: 0.5rem;" alt="VR/AR Trend">
+                        <p>VR & AR Headsets</p>
+                    </div>
+                    <div class="inner-card">
+                        <img src="https://placehold.co/100x100/388E3C/FFFFFF?text=Eco" width="60" height="60" style="margin: auto; display: block; margin-bottom: 0.5rem;" alt="Eco Tech Trend">
+                        <p>Sustainable Tech</p>
+                    </div>
+                    <div class="inner-card">
+                        <img src="https://placehold.co/100x100/7C4DFF/FFFFFF?text=Wearable" width="60" height="60" style="margin: auto; display: block; margin-bottom: 0.5rem;" alt="Wearable Tech Trend">
+                        <p>Wearable Health</p>
+                    </div>
+                    <div class="inner-card">
+                        <img src="https://placehold.co/100x100/FFA000/000000?text=Home" width="60" height="60" style="margin: auto; display: block; margin-bottom: 0.5rem;" alt="Smart Home Trend">
+                        <p>Smart Home Security</p>
+                    </div>
+                    <div class="inner-card">
+                        <img src="https://placehold.co/100x100/607D8B/FFFFFF?text=Mesh" width="60" height="60" style="margin: auto; display: block; margin-bottom: 0.5rem;" alt="Networking Trend">
+                        <p>Next-Gen Networking</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-accent" style="padding: 2rem;">
+        <h2 class="heading-xl" style="color: var(--color-secondary-orange);" data-en="Modern Home & Kitchen" data-es="Hogar y Cocina Modernos">Modern Home & Kitchen</h2>
+        <p class="badge" style="background-color: var(--color-secondary-orange); color: var(--color-dark-bg);" data-en="Tech that makes life easier." data-es="Tecnología que facilita la vida.">
+            Tech that makes life easier.
+        </p>
+
+        <!-- Horizontal Scrolling Category Cards -->
+        <div class="scroll-container">
+            <div class="category-card accent">
+                <img src="https://placehold.co/600x500/FF9900/111111?text=Smart+Fridge" alt="Smart Fridge">
+                <div style="padding: 0.75rem;">
+                    <h3 data-en="Smart Refrigeration" data-es="Refrigeración Inteligente">Smart Refrigeration</h3>
+                    <p data-en="See inside without opening." data-es="Ve el interior sin abrir.">See inside without opening.</p>
+                </div>
+            </div>
+            <div class="category-card accent">
+                <img src="https://placehold.co/600x500/00B8D4/111111?text=Robot+Vacuum" alt="Robot Vacuum">
+                <div style="padding: 0.75rem;">
+                    <h3 data-en="Automated Cleaners" data-es="Limpiadores Automáticos">Automated Cleaners</h3>
+                    <p data-en="Clean your home hands-free." data-es="Limpia tu casa sin manos.">Clean your home hands-free.</p>
+                </div>
+            </div>
+            <div class="category-card accent">
+                <img src="https://placehold.co/600x500/5C6AC4/111111?text=Air+Fryer" alt="Smart Air Fryer">
+                <div style="padding: 0.75rem;">
+                    <h3 data-en="Connected Cooking" data-es="Cocina Conectada">Connected Cooking</h3>
+                    <p data-en="App-controlled kitchen tools." data-es="Herramientas de cocina por app.">App-controlled kitchen tools.</p>
+                </div>
+            </div>
+            <div class="category-card accent">
+                <img src="https://placehold.co/600x500/9575CD/111111?text=Washer+Dryer" alt="Smart Washer Dryer">
+                <div style="padding: 0.75rem;">
+                    <h3 data-en="Smart Laundry" data-es="Lavandería Inteligente">Smart Laundry</h3>
+                    <p data-en="Get notifications on cycles." data-es="Recibe notificaciones de ciclos.">Get notifications on cycles.</p>
+                </div>
+            </div>
+        </div>
+        
+        <button id="view-home-btn" class="action-button" data-en="Shop all Home & Kitchen" data-es="Comprar todo Hogar">
+            Shop all Home & Kitchen
+        </button>
+    </section>
+
+    <section class="section section-primary" style="padding: 1.5rem;">
+        <h2 class="heading-lg" data-en="Voltra Top Rated Gadgets" data-es="Gadgets Mejor Calificados de Voltra">Voltra Top Rated Gadgets</h2>
+        <div class="scroll-container" style="padding: 1rem 0;">
+            <div class="product-link-card">
+                <img src="https://placehold.co/128x160/00B8D4/111111?text=Mini+Drone" alt="Mini Drone">
+                <p>Mini Drone</p>
+            </div>
+            <div class="product-link-card">
+                <img src="https://placehold.co/128x160/1E88E5/FFFFFF?text=Smart+Pen" alt="Smart Pen">
+                <p>Smart Pen</p>
+            </div>
+            <div class="product-link-card">
+                <img src="https://placehold.co/128x160/FF9900/111111?text=Router" alt="Travel Router">
+                <p>Travel Router</p>
+            </div>
+            <div class="product-link-card">
+                <img src="https://placehold.co/128x160/4CAF50/FFFFFF?text=SSD" alt="Portable SSD">
+                <p>Portable SSD</p>
+            </div>
+            <div class="product-link-card">
+                <img src="https://placehold.co/128x160/9C27B0/FFFFFF?text=Tracker" alt="Bluetooth Tracker">
+                <p>Bluetooth Tracker</p>
+            </div>
+            <div class="product-link-card">
+                <img src="https://placehold.co/128x160/00BCD4/111111?text=Earbuds" alt="Wireless Earbuds">
+                <p>Wireless Earbuds</p>
+            </div>
+            <div class="product-link-card">
+                <img src="https://placehold.co/128x160/8BC34A/FFFFFF?text=Projector" alt="Mini Projector">
+                <p>Mini Projector</p>
+            </div>
+        </div>
+    </section>
+    
+    <section style="margin-bottom: 2rem;">
+        <div class="grid-layout-3-md">
+            
+            <div class="section" style="padding: 1.5rem; border: 1px solid #374151;">
+                <h3 class="heading-lg" style="border-bottom: none; margin-bottom: 1rem;" data-en="Smart Home & Audio" data-es="Hogar Inteligente y Audio">Smart Home & Audio</h3>
+                <div class="nested-grid-3" style="grid-template-columns: repeat(2, 1fr);">
+                    <img src="https://placehold.co/200x150/00B8D4/111111?text=Smart+Speaker" class="w-full h-auto" style="width: 100%; height: auto; border-radius: 0.5rem;" alt="Smart Speaker">
+                    <img src="https://placehold.co/200x150/FF8A80/FFFFFF?text=Doorbell" class="w-full h-auto" style="width: 100%; height: auto; border-radius: 0.5rem;" alt="Video Doorbell">
+                    <img src="https://placehold.co/200x150/AEEA00/FFFFFF?text=Robot+Vac" class="w-full h-auto" style="width: 100%; height: auto; border-radius: 0.5rem;" alt="Robot Vacuum">
+                    <img src="https://placehold.co/200x150/C5CAE9/FFFFFF?text=Noise+Cancelling" class="w-full h-auto" style="width: 100%; height: auto; border-radius: 0.5rem;" alt="Noise Cancelling Headphones">
+                </div>
+            </div>
+
+            <div class="section" style="padding: 1.5rem; border: 1px solid #374151;">
+                <h3 class="heading-lg" style="border-bottom: none; margin-bottom: 1rem;" data-en="PC Components & Peripherals" data-es="Componentes y Periféricos de PC">PC Components & Peripherals</h3>
+                <div class="nested-grid-3" style="grid-template-columns: repeat(2, 1fr);">
+                    <img src="https://placehold.co/200x150/7986CB/FFFFFF?text=GPU" class="w-full h-auto" style="width: 100%; height: auto; border-radius: 0.5rem;" alt="High-End GPU">
+                    <img src="https://placehold.co/200x150/FFEB3B/000000?text=CPU" class="w-full h-auto" style="width: 100%; height: auto; border-radius: 0.5rem;" alt="CPU">
+                    <img src="https://placehold.co/200x150/F48FB1/FFFFFF?text=RAM" class="w-full h-auto" style="width: 100%; height: auto; border-radius: 0.5rem;" alt="RAM Modules">
+                    <img src="https://placehold.co/200x150/00E5FF/000000?text=Motherboard" class="w-full h-auto" style="width: 100%; height: auto; border-radius: 0.5rem;" alt="Motherboard">
+                </div>
+            </div>
+
+            <div class="section" style="padding: 1.5rem; border: 1px solid #374151;">
+                <h3 class="heading-lg" style="border-bottom: none; margin-bottom: 1rem;" data-en="Mobile Devices & Wearables" data-es="Dispositivos Móviles y Vestibles">Mobile Devices & Wearables</h3>
+                <div class="nested-grid-3" style="grid-template-columns: repeat(2, 1fr);">
+                    <img src="https://placehold.co/200x150/8BC34A/FFFFFF?text=Smartphone" class="w-full h-auto" style="width: 100%; height: auto; border-radius: 0.5rem;" alt="Flagship Smartphone">
+                    <img src="https://placehold.co/200x150/FF9800/FFFFFF?text=Smartwatch" class="w-full h-auto" style="width: 100%; height: auto; border-radius: 0.5rem;" alt="Smartwatch">
+                    <img src="https://placehold.co/200x150/26A69A/FFFFFF?text=Tablet" class="w-full h-auto" style="width: 100%; height: auto; border-radius: 0.5rem;" alt="Tablet">
+                    <img src="https://placehold.co/200x150/607D8B/FFFFFF?text=E-Reader" class="w-full h-auto" style="width: 100%; height: auto; border-radius: 0.5rem;" alt="E-Reader">
+                </div>
+            </div>
+
+        </div>
+    </section>
+    </main>
+
+    <footer class="footer">
+        <p data-en="© 2023 Voltra. All rights reserved. | Privacy Policy | Terms of Service" 
+           data-es="© 2023 Voltra. Todos los derechos reservados. | Política de privacidad | Términos de servicio">
+            © 2023 Voltra. All rights reserved. | Privacy Policy | Terms of Service
+        </p>
+    </footer>
+
+    <script type="module">
+        // --- Language Switching Logic ---
+        const dataElements = document.querySelectorAll('[data-en], [data-en-placeholder]');
+        const langRadios = document.querySelectorAll('input[name="language"]');
+        const langDropdownTrigger = document.getElementById('lang-dropdown-trigger');
+        const langModal = document.getElementById('lang-modal');
+        const currentLangCode = document.getElementById('current-lang-code');
+        const currentFlag = document.getElementById('current-flag');
+        const searchInput = document.getElementById('search-input');
+
+        let currentLang = 'en';
+
+        // Flags map
+        const flags = {
+            en: 'us',
+            es: 'es',
+        };
+
+        // Function to update texts based on current language
+        function updateTextContent(lang) {
+            dataElements.forEach(element => {
+                const dataKey = element.tagName === 'INPUT' && element.hasAttribute('placeholder')
+                    ? `data-${lang}-placeholder`
+                    : `data-${lang}`;
+
+                if (element.hasAttribute(dataKey)) {
+                    if (element.tagName === 'INPUT' && element.hasAttribute('placeholder')) {
+                        element.placeholder = element.getAttribute(dataKey);
+                    } else {
+                        element.textContent = element.getAttribute(dataKey);
+                    }
+                }
+            });
+
+            currentLangCode.textContent = lang.toUpperCase();
+            const flagCode = flags[lang] || 'us';
+            currentFlag.src = `https://flagcdn.com/${flagCode}.svg`;
+            currentFlag.alt = `${lang.toUpperCase()} Flag`;
+            
+            // Update document title
+            document.title = document.querySelector('title').getAttribute(`data-${lang}`);
+        }
+
+        // Event listener for language radio buttons
+        langRadios.forEach(radio => {
+            radio.addEventListener('change', (event) => {
+                if (event.target.value === 'ar' || event.target.value === 'de' || event.target.value === 'zh') {
+                    // Do nothing for disabled languages
+                    event.preventDefault();
+                    return;
+                }
+                currentLang = event.target.value;
+                updateTextContent(currentLang);
+                langModal.classList.add('hidden'); // Close modal after selection
+            });
+        });
+
+        // Toggle language modal
+        langDropdownTrigger.addEventListener('click', () => {
+            const isHidden = langModal.classList.toggle('hidden');
+            langDropdownTrigger.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+        });
+
+        // Close modal when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!langDropdownTrigger.contains(event.target) && !langModal.contains(event.target)) {
+                langModal.classList.add('hidden');
+                langDropdownTrigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Initialize text content on load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateTextContent(currentLang);
+        });
+
+
+        // --- Account Dropdown Logic ---
+        const accountDropdownTrigger = document.getElementById('account-dropdown-trigger');
+        const accountModal = document.getElementById('account-modal');
+
+        accountDropdownTrigger.addEventListener('click', (event) => {
+            event.stopPropagation(); // Prevent the body click listener from immediately closing it
+            const isHidden = accountModal.classList.toggle('hidden');
+            accountDropdownTrigger.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+        });
+
+        // Close account modal when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!accountDropdownTrigger.contains(event.target) && !accountModal.contains(event.target)) {
+                accountModal.classList.add('hidden');
+                accountDropdownTrigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+
+        // --- Highlight Slider Logic ---
+        const sliderWrapper = document.getElementById('slider-wrapper');
+        const prevButton = document.getElementById('prev-slide');
+        const nextButton = document.getElementById('next-slide');
+        const dotsContainer = document.getElementById('slider-dots');
+        const slides = document.querySelectorAll('.slider-item');
+        const totalSlides = slides.length;
+        let currentIndex = 0;
+        let slideInterval;
+
+        function updateSlider() {
+            const offset = -currentIndex * 100;
+            sliderWrapper.style.transform = `translateX(${offset}%)`;
+            updateDots();
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+
+        // Dot creation and update
+        function createDots() {
+            slides.forEach((_, index) => {
+                const dot = document.createElement('span');
+                dot.classList.add('dot');
+                if (index === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => {
+                    currentIndex = index;
+                    updateSlider();
+                    resetInterval();
+                });
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updateDots() {
+            dotsContainer.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        // Autoplay functionality
+        function startInterval() {
+            slideInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            startInterval();
+        }
+
+        // Initialize
+        if (totalSlides > 0) {
+            createDots();
+            startInterval();
+        }
+
+        prevButton.addEventListener('click', () => {
+            prevSlide();
+            resetInterval();
+        });
+
+        nextButton.addEventListener('click', () => {
+            nextSlide();
+            resetInterval();
+        });
+
+
+        // --- Custom Modal / Error/Action Handler Logic (Replaces alert()) ---
+        const customModal = document.getElementById('custom-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+
+        window.simulateAction = function(actionName) {
+            showModal(
+                'Action Simulated', 
+                `You clicked to shop for: "${actionName}". In a real store, this would navigate you to the appropriate product page or collection.`
+            );
+        }
+
+        function showModal(title, message) {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            customModal.classList.remove('hidden');
+            // Trigger transition effects
+            setTimeout(() => {
+                customModal.style.opacity = '1';
+                customModal.querySelector('div').style.transform = 'scale(1)';
+            }, 10);
+        }
+
+        window.closeModal = function() {
+            // Trigger transition effects
+            customModal.style.opacity = '0';
+            customModal.querySelector('div').style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                customModal.classList.add('hidden');
+            }, 300);
+        }
+
+    </script>
+</body>
+</html>
+

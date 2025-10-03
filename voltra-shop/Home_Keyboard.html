@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voltra - Mechanical Keyboards</title>
+    <link rel="stylesheet" href="Home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Voltra Tech</h1>
+        </div>
+    </header>
+
+    <main class="container product-listing">
+        <aside class="sidebar">
+            <h2>Selected Filters</h2>
+            <div class="selected-filters-display">
+                <button class="clear-all">Clear All</button>
+            </div>
+
+            <div class="filter-group text-input-filter-group">
+                <h3 class="filter-title">Price <i class="fas fa-chevron-up"></i></h3>
+                <div class="filter-content price-input-content" style="display: block;">
+                    <div class="price-inputs-container">
+                        <div class="price-input-wrapper">
+                            <label for="minPrice">Start Price ($)</label>
+                            <input type="number" id="minPrice" class="price-text-input" min="50" max="400" value="50" step="10" placeholder="Min">
+                        </div>
+                        
+                        <div class="price-input-wrapper">
+                            <label for="maxPrice">End Price ($)</label>
+                            <input type="number" id="maxPrice" class="price-text-input" min="50" max="400" value="400" step="10" placeholder="Max">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group collapsible">
+                <h3 class="filter-title">Switch Type <i class="fas fa-chevron-down"></i></h3>
+                <div class="filter-content">
+                    <label><input type="checkbox" data-filter-type="switch" value="tactile"> Tactile (Brown, Holy Panda)</label>
+                    <label><input type="checkbox" data-filter-type="switch" value="linear"> Linear (Red, Speed, Silent)</label>
+                    <label><input type="checkbox" data-filter-type="switch" value="clicky"> Clicky (Blue, Green)</label>
+                    <label><input type="checkbox" data-filter-type="switch" value="optical"> Optical Switches</label>
+                    <label><input type="checkbox" data-filter-type="switch" value="hotswap"> Hot-Swappable</label>
+                </div>
+            </div>
+
+            <div class="filter-group collapsible">
+                <h3 class="filter-title">Size / Layout <i class="fas fa-chevron-down"></i></h3>
+                <div class="filter-content">
+                    <label><input type="checkbox" data-filter-type="layout" value="fullsize"> Full Size (100%)</label>
+                    <label><input type="checkbox" data-filter-type="layout" value="tkl"> Tenkeyless (TKL / 87 Key)</label>
+                    <label><input type="checkbox" data-filter-type="layout" value="75"> 75% Layout</label>
+                    <label><input type="checkbox" data-filter-type="layout" value="65"> 65% Layout</label>
+                    <label><input type="checkbox" data-filter-type="layout" value="60"> 60% Layout (Compact)</label>
+                </div>
+            </div>
+
+            <div class="filter-group collapsible">
+                <h3 class="filter-title">Connectivity <i class="fas fa-chevron-down"></i></h3>
+                <div class="filter-content">
+                    <label><input type="checkbox" data-filter-type="connection" value="wired"> Wired (USB)</label>
+                    <label><input type="checkbox" data-filter-type="connection" value="wireless"> Wireless (Bluetooth / 2.4GHz)</label>
+                    <label><input type="checkbox" data-filter-type="connection" value="tri-mode"> Tri-Mode (Wired/BT/2.4)</label>
+                </div>
+            </div>
+
+            <div class="filter-group collapsible">
+                <h3 class="filter-title">Keycaps <i class="fas fa-chevron-down"></i></h3>
+                <div class="filter-content">
+                    <label><input type="checkbox" data-filter-type="keycap" value="pbt"> PBT Plastic (Durable)</label>
+                    <label><input type="checkbox" data-filter-type="keycap" value="abs"> ABS Plastic (Backlit)</label>
+                    <label><input type="checkbox" data-filter-type="keycap" value="double-shot"> Double-Shot Legends</label>
+                </div>
+            </div>
+
+            <div class="filter-group collapsible">
+                <h3 class="filter-title">Lighting <i class="fas fa-chevron-down"></i></h3>
+                <div class="filter-content">
+                    <label><input type="checkbox" data-filter-type="lighting" value="rgb"> Per-Key RGB</label>
+                    <label><input type="checkbox" data-filter-type="lighting" value="single"> Single Color LED</label>
+                    <label><input type="checkbox" data-filter-type="lighting" value="none"> No Backlighting</label>
+                </div>
+            </div>
+            
+        </aside>
+
+        <section class="product-grid">
+            <div class="product-grid-header">
+                <h2>Mechanical Keyboards (7)</h2>
+                <p>Voltra Exclusive Offers <i class="fas fa-info-circle"></i></p>
+                <div class="sort-options">
+                </div>
+            </div>
+
+            <div class="products-list">
+                
+                <div class="product-card" data-switch="linear" data-layout="tkl" data-connection="tri-mode" data-keycap="pbt" data-lighting="rgb" data-price="199.99" data-brand="logitech">
+                    <span class="best-seller">Wireless Pro</span>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://via.placeholder.com/200x150/FF4500/FFFFFF?text=Logi+Pro+TKL" alt="Logitech Pro X Keyboard">
+                    <div class="product-details">
+                        <div class="specs">
+                            <span class="spec-tag">Linear Switch</span><span class="spec-tag">TKL</span><span class="spec-tag">Tri-Mode</span>
+                        </div>
+                        <p class="brand">Logitech G</p>
+                        <h3 class="product-name">G Pro X Wireless TKL</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> (1,230)
+                        </div>
+                        <p class="price">$199<sup>99</sup></p>
+                        <p class="shipping">Free 2-Day Shipping</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-switch="tactile hotswap" data-layout="65" data-connection="wired" data-keycap="pbt" data-lighting="rgb" data-price="129.00" data-brand="keychron">
+                    <span class="best-seller">Custom Ready</span>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://via.placeholder.com/200x150/4682B4/FFFFFF?text=Keychron+Q2" alt="Keychron Q2 Keyboard">
+                    <div class="product-details">
+                        <div class="specs">
+                            <span class="spec-tag">Hotswap</span><span class="spec-tag">65% Layout</span><span class="spec-tag">PBT Keycaps</span>
+                        </div>
+                        <p class="brand">Keychron</p>
+                        <h3 class="product-name">Q2 Knob - Fully Customizable 65%</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> (450)
+                        </div>
+                        <p class="price">$129<sup>00</sup></p>
+                        <p class="shipping">Arrives Tomorrow</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-switch="clicky" data-layout="fullsize" data-connection="wired" data-keycap="abs double-shot" data-lighting="rgb" data-price="99.99" data-brand="razer">
+                    <span class="best-seller">Fast Gaming</span>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://via.placeholder.com/200x150/000000/00FF00?text=Razer+BlackWidow" alt="Razer BlackWidow V4">
+                    <div class="product-details">
+                        <div class="specs">
+                            <span class="spec-tag">Clicky Switch</span><span class="spec-tag">Full Size</span><span class="spec-tag">Media Controls</span>
+                        </div>
+                        <p class="brand">Razer</p>
+                        <h3 class="product-name">BlackWidow V4 - Green Switch Edition</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> (3,100)
+                        </div>
+                        <p class="price">$99<sup>99</sup></p>
+                        <p class="shipping">Free Shipping</p>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-switch="linear" data-layout="60" data-connection="wired" data-keycap="pbt double-shot" data-lighting="rgb" data-price="149.99" data-brand="ducky">
+                    <span class="best-seller">Hyper Compact</span>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://via.placeholder.com/200x150/FF8C00/FFFFFF?text=Ducky+One+3" alt="Ducky One 3 Mini">
+                    <div class="product-details">
+                        <div class="specs">
+                            <span class="spec-tag">Linear Switch</span><span class="spec-tag">60% Layout</span><span class="spec-tag">USB-C</span>
+                        </div>
+                        <p class="brand">Ducky</p>
+                        <h3 class="product-name">One 3 Mini - Hot-Swap Keyboard</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> (890)
+                        </div>
+                        <p class="price">$149<sup>99</sup></p>
+                        <p class="shipping">Arrives in 1 day</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-switch="tactile" data-layout="75" data-connection="wireless tri-mode" data-keycap="pbt" data-lighting="single" data-price="179.00" data-brand="nuphy">
+                    <span class="best-seller">Sleek Wireless</span>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://via.placeholder.com/200x150/8B008B/FFFFFF?text=NuPhy+Air75" alt="NuPhy Air75 Keyboard">
+                    <div class="product-details">
+                        <div class="specs">
+                            <span class="spec-tag">Low Profile</span><span class="spec-tag">75% Layout</span><span class="spec-tag">Bluetooth 5.0</span>
+                        </div>
+                        <p class="brand">NuPhy</p>
+                        <h3 class="product-name">Air75 Low-Profile Mechanical Keyboard</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i> (211)
+                        </div>
+                        <p class="price">$179<sup>00</sup></p>
+                        <p class="shipping">Free 2-Day Shipping</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-switch="linear optical" data-layout="tkl" data-connection="wired" data-keycap="abs" data-lighting="rgb" data-price="79.99" data-brand="steelseries">
+                    <span class="best-seller">Optical Speed</span>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://via.placeholder.com/200x150/00FFFF/000000?text=SteelSeries+Apex" alt="SteelSeries Apex TKL">
+                    <div class="product-details">
+                        <div class="specs">
+                            <span class="spec-tag">Optical Switch</span><span class="spec-tag">TKL</span><span class="spec-tag">Adjustable Actuation</span>
+                        </div>
+                        <p class="brand">SteelSeries</p>
+                        <h3 class="product-name">Apex Pro TKL - OmniPoint Switches</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> (980)
+                        </div>
+                        <p class="price">$79<sup>99</sup></p>
+                        <p class="shipping">Free Shipping</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-switch="tactile" data-layout="fullsize" data-connection="wired" data-keycap="pbt" data-lighting="none" data-price="139.99" data-brand="filco">
+                    <span class="best-seller">Typing Master</span>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://via.placeholder.com/200x150/696969/FFFFFF?text=Filco+Majestouch" alt="Filco Majestouch 2">
+                    <div class="product-details">
+                        <div class="specs">
+                            <span class="spec-tag">Tactile Switch</span><span class="spec-tag">Full Size</span><span class="spec-tag">Stealth Design</span>
+                        </div>
+                        <p class="brand">Filco</p>
+                        <h3 class="product-name">Majestouch 2 - Quiet Tactile Switches</h3>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> (602)
+                        </div>
+                        <p class="price">$139<sup>99</sup></p>
+                        <p class="shipping">Arrives Tomorrow</p>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+    </main>
+    
+    <script src="Home.js"></script>
+</body>
+</html>

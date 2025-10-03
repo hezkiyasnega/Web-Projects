@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Default title set to English -->
+    <title data-en="Voltra | Tech & Gadgets Store" data-es="Voltra | Tienda de Tecnología y Gadgets">Voltra | Tech & Gadgets Store</title>
+    
+    <!-- Load Tailwind CSS for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define color variables for consistency */
+        :root {
+            --color-dark-bg: #0f172a; /* Slate 900 */
+            --color-dark-surface: #1e293b; /* Slate 800 */
+            --color-primary-blue: #3b82f6; /* Blue 500 */
+            --color-secondary-orange: #f97316; /* Orange 500 */
+            --color-text-light: #f1f5f9; /* Slate 100 */
+            --primary-color: #00B8D4; 
+            --dark-card: #334155;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --color-text-muted: #94a3b8;
+        }
+
+        /* Base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-dark-bg);
+            color: var(--color-text-light);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--color-dark-surface);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Updated Logo Styles */
+        .logo {
+            flex-shrink: 0;
+            font-size: 0; 
+            line-height: 0;
+        }
+        .logo-image {
+            height: 40px; /* Adjusted size */
+            width: 100px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            padding: 2px;
+        }
+
+        /* Search Bar */
+        .search-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 2rem;
+            background-color: var(--dark-card); 
+            border-radius: 0.5rem;
+            overflow: hidden;
+            height: 40px;
+        }
+        @media (max-width: 768px) {
+            .search-container { display: none; }
+        }
+
+        .search-input {
+            flex-grow: 1;
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--color-text-light);
+            outline: none;
+        }
+
+        .search-button {
+            background-color: var(--color-primary-blue);
+            color: white;
+            padding: 0 1rem;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+        .search-button:hover { background-color: #2563eb; /* Blue 600 */ }
+
+
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .nav-link {
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: color 0.2s;
+        }
+        .nav-link:hover { color: var(--color-primary-blue); }
+
+        .cart {
+            font-weight: 700;
+            color: #fcd34d; /* Amber 300 */
+        }
+
+        /* Dropdown Base Styles (Used for Language and Account) */
+        .dropdown-container {
+            position: relative;
+            z-index: 30;
+        }
+
+        .dropdown-trigger {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .dropdown-trigger:hover { background-color: var(--dark-card); }
+
+        .flag-icon {
+            width: 1.25rem;
+            height: 0.875rem;
+            border-radius: 2px;
+            margin-right: 0.25rem;
+        }
+
+        .modal-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.75rem;
+            background-color: var(--color-dark-surface);
+            padding: 1.25rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            border: 1px solid #334155;
+            min-width: 280px;
+            z-index: 40;
+        }
+
+        /* Account Button Specific Styling */
+        .account-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 9999px; /* Full rounded */
+            transition: background-color 0.2s;
+            color: var(--color-text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .account-btn:hover { background-color: var(--dark-card); }
+        
+        /* Account Dropdown specific width */
+        .account-modal {
+            min-width: 300px;
+            right: -10px; /* Adjust slightly for better alignment with the icon */
+        }
+        
+        /* Hide element utility */
+        .hidden { display: none !important; }
+
+        /* Slider Styles */
+        #highlight-slider {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 400px; 
+            background-color: var(--color-dark-surface);
+        }
+
+        .slider-wrapper {
+            display: flex;
+            width: 300%; 
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+        }
+
+        .slider-item {
+            flex-shrink: 0;
+            width: 33.333%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slider-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .slider-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 5%;
+            background: linear-gradient(90deg, rgba(17, 24, 35, 0.85) 0%, rgba(17, 24, 35, 0.5) 40%, rgba(17, 24, 35, 0) 100%);
+            color: white;
+            text-align: left;
+        }
+
+        .slider-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        .slider-content p {
+            font-size: 1.125rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            color: #d1d5db;
+        }
+
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 1rem 0.75rem;
+            cursor: pointer;
+            transition: background-color 0.2s, opacity 0.2s;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            border-radius: 0; 
+        }
+        .slider-nav:hover { opacity: 1; background: rgba(0, 0, 0, 0.8); }
+        #prev-slide { left: 0; }
+        #next-slide { right: 0; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.5rem 1rem;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 9999px;
+        }
+
+        .dot {
+            height: 10px;
+            width: 10px;
+            background-color: #9ca3af; 
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .dot.active {
+            background-color: var(--primary-color);
+            transform: scale(1.4);
+            box-shadow: 0 0 5px var(--primary-color);
+        }
+
+        /* General Section & Card Styles */
+        .section {
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: var(--radius-lg);
+        }
+        .section-primary {
+            background-color: var(--color-dark-surface);
+        }
+        .section-accent {
+            background-color: #1f2d40; 
+        }
+
+        .heading-xl {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid var(--color-primary-blue);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        .heading-lg {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #475569; 
+            padding-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--color-primary-blue);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .scroll-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 1.5rem;
+            padding-bottom: 1rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-primary-blue) transparent;
+        }
+
+        .category-card {
+            min-width: 280px;
+            max-width: 280px;
+            height: 350px; 
+            background-color: var(--dark-card); 
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative; 
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .category-content-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 1rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0));
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            height: 100%;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem; 
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.25rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+        }
+
+        .category-card p {
+            font-size: 0.875rem;
+            color: #ccc;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Accent Card Styles */
+        .category-card.accent {
+            height: auto; 
+            min-width: 280px;
+            max-width: 280px;
+            background-color: var(--color-dark-surface);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        .category-card.accent img {
+            height: 150px;
+            width: 100%;
+            object-fit: contain;
+            background-color: #334155;
+            border-radius: var(--radius-md);
+            margin-bottom: 0.5rem;
+            transition: transform 0.3s;
+        }
+        .category-card.accent:hover img {
+             transform: translateY(-5px);
+        }
+
+        .category-card.accent h3 {
+            color: var(--color-secondary-orange);
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-shadow: none;
+            text-align: center;
+        }
+        .category-card.accent p {
+             text-shadow: none;
+             text-align: center;
+        }
+        .category-card.accent .category-content-overlay {
+            position: static;
+            background: none;
+            padding: 0.75rem;
+            height: auto;
+        }
+
+        .action-button {
+            display: block;
+            width: fit-content;
+            margin-top: 1.5rem;
+            margin-left: auto;
+            margin-right: auto;
+            background-color: var(--color-primary-blue);
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .action-button:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        /* Grid Layouts */
+        .grid-layout-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem; 
+        }
+        @media (min-width: 1024px) {
+            .grid-layout-2 { grid-template-columns: 1fr 1fr; }
+        }
+
+        .grid-layout-3-md {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem; 
+        }
+        @media (min-width: 768px) {
+            .grid-layout-3-md { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .nested-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+        @media (min-width: 640px) {
+            .nested-grid-3 { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .inner-card {
+            background-color: var(--dark-card);
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            font-size: 0.875rem;
+            transition: transform 0.2s, background-color 0.2s;
+            cursor: pointer;
+        }
+        .inner-card:hover {
+            background-color: #475569;
+            transform: translateY(-2px);
+        }
+        .inner-card img { 
+            border-radius: 0.25rem; 
+            height: 50px;
+            width: 100%;
+            object-fit: contain;
+            margin-bottom: 0.5rem;
+        }
+        .inner-card p { color: #d1d5db; }
+
+        .product-link-card {
+            flex-shrink: 0;
+            width: 8rem;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .product-link-card:hover {
+             transform: translateY(-5px);
+        }
+        .product-link-card img {
+            width: 100%;
+            height: 80px;
+            object-fit: contain;
+            border-radius: var(--radius-md);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+            margin-bottom: 0.5rem;
+            border: 2px solid rgba(0, 184, 212, 0.5);
+            background-color: #334155;
+        }
+        .product-link-card p {
+            font-size: 0.75rem;
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid #334155;
+            color: var(--color-text-muted); 
+            font-size: 0.875rem;
+            margin-top: 2rem;
+        }
+
+        /* Language Dropdown Custom Styles */
+        .lang-option-label {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .lang-option-label:hover { background-color: var(--dark-card); }
+        .lang-radio { accent-color: var(--color-primary-blue); }
+
+        /* Modal Styles (Simulated Alert) */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            opacity: 0;
+            transition: opacity 300ms;
+            pointer-events: none;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            background-color: var(--color-dark-surface);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            max-width: 28rem; 
+            width: 90%;
+            border: 2px solid var(--color-primary-blue);
+            transform: scale(0.9);
+            transition: transform 300ms;
+        }
+        .modal-overlay.active .modal-content {
+             transform: scale(1);
+        }
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-primary-blue);
+            margin-bottom: 0.75rem;
+        }
+        .modal-message {
+            color: #d1d5db; 
+            margin-bottom: 1rem;
+        }
+        .modal-close-btn {
+            width: 100%;
+            background-color: var(--color-secondary-orange);
+            color: var(--color-dark-bg); 
+            padding: 0.5rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            transition: background-color 150ms;
+            border: none;
+            cursor: pointer;
+        }
+        .modal-close-btn:hover { background-color: #e68a00; }
+        
+        /* Interactive text highlights (used in the slider for demonstration) */
+        .highlighted-link {
+            cursor: pointer;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-decoration: none;
+            color: inherit; 
+        }
+        .highlighted-link:hover {
+            color: #ffffff; 
+            background-color: rgba(0, 184, 212, 0.7); /* Cyan highlight */
+        }
+        
+        @media (max-width: 768px) {
+            #highlight-slider { height: 280px; }
+            .slider-content h2 { font-size: 1.875rem; }
+            .slider-content p { font-size: 0.875rem; margin-bottom: 1rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+
+    <div id="custom-modal" class="modal-overlay hidden" aria-modal="true" role="dialog" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <h3 id="modal-title" class="modal-title">Action Not Implemented</h3>
+            <p id="modal-message" class="modal-message">This feature is conceptual. In a production app, this would execute a server-side action like search or navigation.</p>
+            <button class="modal-close-btn" onclick="hideModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- HEADER START -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <img src="https://placehold.co/100x40/0077c9/ffffff?text=VOLTRA" 
+                     alt="Voltra Tech Logo - Lightning Bolt" 
+                     class="logo-image" 
+                >
+            </div>
+            
+            <div class="search-container">
+                <input type="text" 
+                       id="search-input"
+                       data-en-placeholder="Search tech, gadgets, components, and more..." 
+                       data-es-placeholder="Buscar tecnología, gadgets, componentes y más..."
+                       placeholder="Search tech, gadgets, components, and more..." 
+                       class="search-input">
+                
+                <button id="search-button" 
+                        aria-label="Search"
+                        class="search-button"
+                        onclick="showModal('Search Action', 'You searched for: ' + (document.getElementById('search-input').value || 'an empty query'))">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="nav-menu">
+                
+                <!-- Language Dropdown -->
+                <div class="dropdown-container">
+                    <button id="lang-dropdown-trigger" class="dropdown-trigger" aria-expanded="false" aria-controls="lang-modal">
+                        <img src="https://flagcdn.com/us.svg" id="current-flag" class="flag-icon" alt="US Flag">
+                        <span id="current-lang-code">EN</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16" style="margin-left: 0.25rem;">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <div id="lang-modal" class="modal-dropdown hidden" onclick="event.stopPropagation()">
+                        <p class="font-bold text-sm mb-3" data-en="Change language" data-es="Cambiar idioma">Change language <a href="#" class="text-primary-blue hover:underline font-normal text-xs ml-1" data-en="Learn more" data-es="Saber más" style="font-weight: 400; font-size: 0.75rem; margin-left: 0.25rem; color: var(--color-primary-blue);">Learn more</a></p>
+
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label class="lang-option-label">
+                                <input type="radio" name="language" value="en" class="lang-radio" data-flag="us" checked>
+                                <span style="margin-left: 0.5rem; font-size: 0.875rem;">English - EN</span>
+                            </label>
+                            <label class="lang-option-label">
+                                <input type="radio" name="language" value="es" class="lang-radio" data-flag="es">
+                                <span style="margin-left: 0.5rem; font-size: 0.875rem;">español - ES</span>
+                            </label>
+                            <label class="lang-option-label" style="opacity: 0.5;">
+                                <input type="radio" name="language" value="ar" class="lang-radio lang-radio-disabled" disabled>
+                                <span style="margin-left: 0.5rem; font-size: 0.875rem;">العربية - AR</span>
+                            </label>
+                            <label class="lang-option-label" style="opacity: 0.5;">
+                                <input type="radio" name="language" value="de" class="lang-radio lang-radio-disabled" disabled>
+                                <span style="margin-left: 0.5rem; font-size: 0.875rem;">Deutsch - DE</span>
+                            </label>
+                            <label class="lang-option-label" style="opacity: 0.5;">
+                                <input type="radio" name="language" value="zh" class="lang-radio lang-radio-disabled" disabled>
+                                <span style="margin-left: 0.5rem; font-size: 0.875rem;">中文 (简体) - ZH</span>
+                            </label>
+                        </div>
+
+                        <div style="border-top: 1px solid #334155; margin: 0.75rem 0;"></div>
+
+                        <p class="font-bold text-sm mb-3" data-en="Change currency" data-es="Cambiar moneda">Change currency <a href="#" class="text-primary-blue hover:underline font-normal text-xs ml-1" data-en="Learn more" data-es="Saber más" style="font-weight: 400; font-size: 0.75rem; margin-left: 0.25rem; color: var(--color-primary-blue);">Learn more</a></p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: 0.875rem;">
+                            <span data-en="$ - USD US Dollar" data-es="$ - Dólar Estadounidense">$ - USD US Dollar</span>
+                            <a href="#" style="color: var(--color-primary-blue);" data-en="Change" data-es="Cambiar">Change</a>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem;">
+                            <img src="https://flagcdn.com/us.svg" class="flag-icon" alt="US Flag" style="height: 0.875rem; width: 1.25rem;">
+                            <p data-en="You are shopping on " data-es="Estás comprando en ">You are shopping on <span style="font-weight: 600;">Voltra.com</span></p>
+                        </div>
+                        <a href="#" style="color: var(--color-primary-blue); font-size: 0.875rem; margin-top: 0.75rem; display: block;" data-en="Change country/region." data-es="Cambiar país/región.">Change country/region.</a>
+                    </div>
+                </div>
+
+                <!-- Cart Link -->
+                <a href="#" class="nav-link" onclick="showModal('Shopping Cart', 'Your cart contains 3 items. Ready to checkout?')">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span class="cart hidden md:inline" data-en="Cart" data-es="Cesta">Cart</span> (3)
+                </a>
+
+                <!-- Account Dropdown -->
+                <div class="dropdown-container">
+                    <button id="account-dropdown-trigger" class="account-btn" aria-expanded="false" aria-controls="account-modal">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="28" height="28">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.51 0 4.869.756 6.879 2.014M12 12a4 4 0 100-8 4 4 0 000 8zm-2 10h4" />
+                        </svg>
+                    </button>
+
+                    <div id="account-modal" class="modal-dropdown account-modal hidden" onclick="event.stopPropagation()">
+                        <div class="flex items-center space-x-4 border-b border-gray-700 pb-4 mb-4">
+                            <div class="h-10 w-10 bg-gray-600 rounded-full flex items-center justify-center text-xl font-bold text-gray-200">U</div>
+                            <div>
+                                <p class="font-semibold text-lg" data-en="Welcome, User" data-es="Bienvenido, Usuario">Welcome, User</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col space-y-2 text-sm">
+                            <a href="#" class="nav-link hover:text-blue-400 transition" data-en="My Orders" data-es="Mis Pedidos">My Orders</a>
+                            <a href="#" class="nav-link hover:text-blue-400 transition" data-en="Account Settings" data-es="Configuración de Cuenta">Account Settings</a>
+                            <a href="#" class="nav-link hover:text-blue-400 transition" data-en="Wishlist" data-es="Lista de Deseos">Wishlist</a>
+                        </div>
+                        
+                        <button onclick="showModal('Logout', 'You have been securely logged out.')"
+                                class="w-full mt-4 py-2 text-sm font-semibold rounded-md transition" 
+                                style="background-color: #ef4444; color: white;" 
+                                data-en="Sign Out" data-es="Cerrar Sesión">
+                            Sign Out
+                        </button>
+                    </div>
+                </div>
+
+            </nav>
+        </div>
+    </header>
+    <!-- HEADER END -->
+
+    <main class="container">
+
+        <!-- HIGHLIGHT SLIDER START -->
+        <section id="highlight-slider">
+            <div id="slider-wrapper" class="slider-wrapper">
+                
+                <!-- Slide 1 -->
+                <div class="slider-item">
+                    <img src="https://placehold.co/1200x400/1e293b/d1d5db?text=GAMING+SETUP" class="slider-image" alt="Gaming Setup">
+                    <div class="slider-content">
+                        <span class="badge" data-en="NEW LAUNCH" data-es="NUEVO LANZAMIENTO">NEW LAUNCH</span>
+                        <h2 data-en="Next-Gen Immersive Audio" data-es="Audio Inmersivo de Última Generación">Next-Gen Immersive Audio</h2>
+                        <p data-en="Experience sound like never before with our new <span id='audio-immersion-text' class='highlighted-link'>spatial audio headset</span>." data-es="Experimenta el sonido como nunca con nuestros nuevos <span id='audio-immersion-text' class='highlighted-link'>auriculares de audio espacial</span>.">
+                            Experience sound like never before with our new <span id='audio-immersion-text' class='highlighted-link' onclick="showModal('Audio Click', 'Navigating to Audio Peripherals...')">spatial audio headset</span>.
+                        </p>
+                        <button class="action-button" onclick="showModal('Shop Now', 'Redirecting to Headsets category...')" data-en="Shop Now" data-es="Comprar Ahora">Shop Now</button>
+                    </div>
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="slider-item">
+                    <img src="https://placehold.co/1200x400/1e293b/d1d5db?text=ULTRA+LAPTOP" class="slider-image" alt="Ultra Laptop">
+                    <div class="slider-content">
+                        <span class="badge" style="background-color: var(--color-secondary-orange);" data-en="LIMITED TIME" data-es="TIEMPO LIMITADO">LIMITED TIME</span>
+                        <h2 data-en="The Ultimate Creator Laptop" data-es="El Portátil Definitivo para Creadores">The Ultimate Creator Laptop</h2>
+                        <p data-en="Power and portability meet. Now with a <span id='mechanical-keys-text' class='highlighted-link'>mechanical keyboard</span> option for peak performance." data-es="Potencia y portabilidad se unen. Ahora con una opción de <span id='mechanical-keys-text' class='highlighted-link'>teclado mecánico</span> para máximo rendimiento.">
+                            Power and portability meet. Now with a <span id='mechanical-keys-text' class='highlighted-link' onclick="showModal('Keyboard Click', 'Navigating to Premium Laptops...')">mechanical keyboard</span> option for peak performance.
+                        </p>
+                        <button class="action-button" onclick="showModal('View Details', 'Redirecting to Laptop product page...')">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="slider-item">
+                    <img src="https://placehold.co/1200x400/1e293b/d1d5db?text=ULTRAWIDE+DISPLAY" class="slider-image" alt="Ultrawide Display">
+                    <div class="slider-content">
+                        <span class="badge" style="background-color: #8b5cf6;" data-en="BEST VALUE" data-es="MEJOR VALOR">BEST VALUE</span>
+                        <h2 data-en="Massive Screen, Zero Lag" data-es="Pantalla Masiva, Cero Retraso">Massive Screen, Zero Lag</h2>
+                        <p data-en="Upgrade to a stunning <span id='ultrawide-display-text' class='highlighted-link'>49-inch ultrawide display</span> for work and play." data-es="Actualiza a una increíble <span id='ultrawide-display-text' class='highlighted-link'>pantalla ultra ancha de 49 pulgadas</span> para trabajar y jugar.">
+                            Upgrade to a stunning <span id='ultrawide-display-text' class='highlighted-link' onclick="showModal('Monitor Click', 'Navigating to Displays category...')">49-inch ultrawide display</span> for work and play.
+                        </p>
+                        <button class="action-button" onclick="showModal('Explore Monitors', 'Redirecting to Monitors category...')">Explore Monitors</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <button id="prev-slide" class="slider-nav" aria-label="Previous Slide">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <button id="next-slide" class="slider-nav" aria-label="Next Slide">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+
+            <!-- Dots Indicator -->
+            <div id="slider-dots" class="slider-dots">
+                <div class="dot active" data-slide="0"></div>
+                <div class="dot" data-slide="1"></div>
+                <div class="dot" data-slide="2"></div>
+            </div>
+        </section>
+        <!-- HIGHLIGHT SLIDER END -->
+
+        <!-- SHOP BY CATEGORY START -->
+        <section class="section">
+            <h2 class="heading-xl" data-en="Shop By Category" data-es="Comprar por Categoría">Shop By Category</h2>
+            <div class="scroll-container">
+                
+                <div class="category-card" onclick="showModal('Category Click', 'Navigating to Gaming Peripherals...')">
+                    <div class="category-card-inner">
+                        <img src="https://placehold.co/300x350/1e293b/ffffff?text=Gaming+Peripherals" alt="Gaming Setup">
+                        <div class="category-content-overlay">
+                            <h3 data-en="Gaming Gear" data-es="Equipamiento Gaming">Gaming Gear</h3>
+                            <p data-en="Mice, Keyboards, Headsets & Chairs." data-es="Ratones, Teclados, Auriculares y Sillas.">Mice, Keyboards, Headsets & Chairs.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="showModal('Category Click', 'Navigating to Laptops & PCs...')">
+                    <div class="category-card-inner">
+                        <img src="https://placehold.co/300x350/1e293b/ffffff?text=Laptops+%26+Desktops" alt="Laptops & Desktops">
+                        <div class="category-content-overlay">
+                            <h3 data-en="Laptops & PCs" data-es="Portátiles y PCs">Laptops & PCs</h3>
+                            <p data-en="The latest ultrabooks and custom desktops." data-es="Los últimos ultrabooks y escritorios personalizados.">The latest ultrabooks and custom desktops.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="showModal('Category Click', 'Navigating to Smart Home...')">
+                    <div class="category-card-inner">
+                        <img src="https://placehold.co/300x350/1e293b/ffffff?text=Smart+Home" alt="Smart Home Devices">
+                        <div class="category-content-overlay">
+                            <h3 data-en="Smart Home" data-es="Hogar Inteligente">Smart Home</h3>
+                            <p data-en="Security cameras, hubs, and lighting." data-es="Cámaras de seguridad, concentradores e iluminación.">Security cameras, hubs, and lighting.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="category-card" onclick="showModal('Category Click', 'Navigating to Mobile & Audio...')">
+                    <div class="category-card-inner">
+                        <img src="https://placehold.co/300x350/1e293b/ffffff?text=Mobile+%26+Audio" alt="Mobile & Audio">
+                        <div class="category-content-overlay">
+                            <h3 data-en="Mobile & Audio" data-es="Móvil y Audio">Mobile & Audio</h3>
+                            <p data-en="Phones, smartwatches, and wireless earbuds." data-es="Teléfonos, relojes inteligentes y auriculares inalámbricos.">Phones, smartwatches, and wireless earbuds.</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        <!-- SHOP BY CATEGORY END -->
+
+        <!-- FLASH DEALS AND TOP PRODUCTS START -->
+        <section class="section grid-layout-2">
+            
+            <!-- FLASH DEALS -->
+            <div class="section-primary p-6 rounded-xl">
+                <h2 class="heading-lg" data-en="⚡ Flash Deals" data-es="⚡ Ofertas Relámpago">⚡ Flash Deals</h2>
+                <p class="text-gray-400 mb-4" data-en="Grab these limited-time offers before they expire." data-es="Aprovecha estas ofertas de tiempo limitado antes de que caduquen.">Grab these limited-time offers before they expire.</p>
+
+                <div class="scroll-container">
+                    <!-- Deal Card 1 -->
+                    <div class="product-link-card" onclick="showModal('Deal Click', 'Redirecting to Speaker deal...')">
+                        <img src="https://placehold.co/128x80/0e355c/ffffff?text=SPEAKER" alt="Wireless Speaker">
+                        <p data-en="Wireless Speaker" data-es="Altavoz Inalámbrico">Wireless Speaker</p>
+                        <p class="text-sm font-bold text-red-500">$79 <span class="line-through text-gray-500 font-normal">$99</span></p>
+                    </div>
+
+                    <!-- Deal Card 2 -->
+                    <div class="product-link-card" onclick="showModal('Deal Click', 'Redirecting to SSD deal...')">
+                        <img src="https://placehold.co/128x80/0e355c/ffffff?text=2TB+SSD" alt="2TB SSD">
+                        <p data-en="2TB NVMe SSD" data-es="SSD NVMe de 2TB">2TB NVMe SSD</p>
+                        <p class="text-sm font-bold text-red-500">$129 <span class="line-through text-gray-500 font-normal">$179</span></p>
+                    </div>
+
+                    <!-- Deal Card 3 -->
+                    <div class="product-link-card" onclick="showModal('Deal Click', 'Redirecting to Monitor deal...')">
+                        <img src="https://placehold.co/128x80/0e355c/ffffff?text=4K+MONITOR" alt="4K Monitor">
+                        <p data-en="4K Monitor" data-es="Monitor 4K">4K Monitor</p>
+                        <p class="text-sm font-bold text-red-500">$299 <span class="line-through text-gray-500 font-normal">$350</span></p>
+                    </div>
+                    
+                    <!-- Deal Card 4 -->
+                    <div class="product-link-card" onclick="showModal('Deal Click', 'Redirecting to Webcam deal...')">
+                        <img src="https://placehold.co/128x80/0e355c/ffffff?text=WEBCAM" alt="4K Webcam">
+                        <p data-en="4K Streaming Cam" data-es="Cámara Streaming 4K">4K Streaming Cam</p>
+                        <p class="text-sm font-bold text-red-500">$49 <span class="line-through text-gray-500 font-normal">$69</span></p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TRENDING PRODUCTS -->
+            <div class="section-primary p-6 rounded-xl">
+                <h2 class="heading-lg" data-en="🔥 Trending Now" data-es="🔥 Tendencias">🔥 Trending Now</h2>
+                <p class="text-gray-400 mb-4" data-en="Our community's favorite gear this week." data-es="El equipo favorito de nuestra comunidad esta semana.">Our community's favorite gear this week.</p>
+
+                <div class="nested-grid-3">
+                    <!-- Product Link 1 -->
+                    <div class="inner-card" onclick="showModal('Product Click', 'Navigating to RGB Keyboard...')">
+                        <img src="https://placehold.co/100x50/3b82f6/ffffff?text=KEYBOARD" alt="RGB Keyboard">
+                        <p data-en="RGB Keyboard" data-es="Teclado RGB">RGB Keyboard</p>
+                    </div>
+                    <!-- Product Link 2 -->
+                    <div class="inner-card" onclick="showModal('Product Click', 'Navigating to Noise Cancelling...')">
+                        <img src="https://placehold.co/100x50/3b82f6/ffffff?text=HEADPHONES" alt="Headphones">
+                        <p data-en="Noise Cancelling" data-es="Cancelación Ruido">Noise Cancelling</p>
+                    </div>
+                    <!-- Product Link 3 -->
+                    <div class="inner-card" onclick="showModal('Product Click', 'Navigating to Gaming Mouse...')">
+                        <img src="https://placehold.co/100x50/3b82f6/ffffff?text=MOUSE" alt="Gaming Mouse">
+                        <p data-en="Gaming Mouse" data-es="Ratón Gaming">Gaming Mouse</p>
+                    </div>
+                    <!-- Product Link 4 -->
+                    <div class="inner-card" onclick="showModal('Product Click', 'Navigating to Mini PC...')">
+                        <img src="https://placehold.co/100x50/3b82f6/ffffff?text=MINI+PC" alt="Mini PC">
+                        <p data-en="Mini PC Build" data-es="Mini PC Montado">Mini PC Build</p>
+                    </div>
+                    <!-- Product Link 5 -->
+                    <div class="inner-card" onclick="showModal('Product Click', 'Navigating to NAS Drive...')">
+                        <img src="https://placehold.co/100x50/3b82f6/ffffff?text=NAS" alt="NAS Drive">
+                        <p data-en="NAS Drives" data-es="Unidades NAS">NAS Drives</p>
+                    </div>
+                    <!-- Product Link 6 -->
+                    <div class="inner-card" onclick="showModal('Product Click', 'Navigating to Drones...')">
+                        <img src="https://placehold.co/100x50/3b82f6/ffffff?text=DRONE" alt="Camera Drone">
+                        <p data-en="4K Drones" data-es="Drones 4K">4K Drones</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+        <!-- FLASH DEALS AND TOP PRODUCTS END -->
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2025 Voltra Tech Shop. All rights reserved. | <a href="#" class="text-blue-500 hover:text-blue-400" onclick="showModal('Privacy Policy', 'Displaying Voltra\'s Privacy Policy and Terms...')">Privacy Policy</a></p>
+    </footer>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 3;
+        const sliderWrapper = document.getElementById('slider-wrapper');
+        const dotsContainer = document.getElementById('slider-dots');
+        let autoSlideInterval;
+        let currentLanguage = 'en';
+
+        // =======================================================
+        // MODAL/ALERT FUNCTIONS (Simulated alert replacement)
+        // =======================================================
+        const modalOverlay = document.getElementById('custom-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+
+        /** Shows the custom modal with a dynamic title and message. */
+        function showModal(title, message) {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            modalOverlay.classList.remove('hidden');
+            // Timeout needed for transition to apply after removing 'hidden'
+            setTimeout(() => {
+                modalOverlay.classList.add('active');
+            }, 10);
+        }
+
+        /** Hides the custom modal. */
+        function hideModal() {
+            modalOverlay.classList.remove('active');
+            // Timeout needed for transition to finish before adding 'hidden'
+            setTimeout(() => {
+                modalOverlay.classList.add('hidden');
+            }, 300); 
+        }
+
+        // =======================================================
+        // LANGUAGE SWITCHER
+        // =======================================================
+
+        /** Translates all elements with data-[lang] attributes */
+        function translateContent(lang) {
+            document.querySelectorAll('[data-en], [data-es]').forEach(element => {
+                const translation = element.getAttribute(`data-${lang}`);
+                if (translation) {
+                    // Check if it's a placeholder attribute
+                    if (element.hasAttribute(`data-${lang}-placeholder`)) {
+                        element.placeholder = element.getAttribute(`data-${lang}-placeholder`);
+                    } else if (element.tagName === 'TITLE') {
+                        document.title = translation;
+                    } else if (!element.hasAttribute('data-ignore-translation')) {
+                        element.textContent = translation;
+                    }
+                }
+            });
+            // Update the current language code in the header
+            document.getElementById('current-lang-code').textContent = lang.toUpperCase();
+            // Update the flag (using placeholders for simplicity)
+            const flagCode = lang === 'en' ? 'us' : 'es';
+            document.getElementById('current-flag').src = `https://flagcdn.com/${flagCode}.svg`;
+        }
+
+        /** Initializes language switching logic. */
+        function initLanguageSwitcher() {
+            document.querySelectorAll('.lang-radio').forEach(radio => {
+                radio.addEventListener('change', (event) => {
+                    currentLanguage = event.target.value;
+                    translateContent(currentLanguage);
+                });
+            });
+
+            // Initial translation based on default 'en'
+            translateContent(currentLanguage);
+        }
+
+        // =======================================================
+        // ACCOUNT AND DROPDOWN LOGIC
+        // =======================================================
+
+        /** Toggles the visibility of a dropdown menu. */
+        function toggleDropdown(triggerId, modalId) {
+            const trigger = document.getElementById(triggerId);
+            const modal = document.getElementById(modalId);
+
+            trigger.addEventListener('click', (event) => {
+                event.stopPropagation();
+                const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+                // Close all other dropdowns
+                document.querySelectorAll('.modal-dropdown').forEach(m => m.classList.add('hidden'));
+                document.querySelectorAll('.dropdown-trigger, .account-btn').forEach(t => t.setAttribute('aria-expanded', 'false'));
+
+                if (!isExpanded) {
+                    modal.classList.remove('hidden');
+                    trigger.setAttribute('aria-expanded', 'true');
+                } else {
+                    modal.classList.add('hidden');
+                    trigger.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        /** Initializes all dropdowns. */
+        function initDropdowns() {
+            toggleDropdown('lang-dropdown-trigger', 'lang-modal');
+            toggleDropdown('account-dropdown-trigger', 'account-modal');
+            
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', () => {
+                document.querySelectorAll('.modal-dropdown').forEach(m => m.classList.add('hidden'));
+                document.querySelectorAll('.dropdown-trigger, .account-btn').forEach(t => t.setAttribute('aria-expanded', 'false'));
+            });
+        }
+
+        // =======================================================
+        // SLIDER LOGIC
+        // =======================================================
+
+        /** Updates the visual state of the slider. */
+        function updateSlider() {
+            const offset = currentSlide * -100 / totalSlides;
+            sliderWrapper.style.transform = `translateX(${offset}%)`;
+
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        /** Moves the slider to the next or previous slide. */
+        function changeSlide(direction) {
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            updateSlider();
+            resetAutoSlide();
+        }
+
+        /** Moves the slider to a specific slide index. */
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+            resetAutoSlide();
+        }
+
+        /** Resets the automatic slide interval. */
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(() => changeSlide(1), 5000); // 5 seconds
+        }
+
+        /** Initializes slider logic. */
+        function initSlider() {
+            document.getElementById('prev-slide').addEventListener('click', () => changeSlide(-1));
+            document.getElementById('next-slide').addEventListener('click', () => changeSlide(1));
+            
+            dotsContainer.querySelectorAll('.dot').forEach((dot) => {
+                dot.addEventListener('click', (event) => {
+                    const slideIndex = parseInt(event.target.getAttribute('data-slide'));
+                    goToSlide(slideIndex);
+                });
+            });
+
+            // Start auto-sliding
+            resetAutoSlide();
+            
+            // Stop auto-slide on hover
+            document.getElementById('highlight-slider').addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+            document.getElementById('highlight-slider').addEventListener('mouseleave', resetAutoSlide);
+        }
+        
+        // =======================================================
+        // INITIALIZATION
+        // =======================================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initLanguageSwitcher();
+            initDropdowns();
+            initSlider();
+            
+            // Accessibility: Close modal on Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+                    hideModal();
+                }
+            });
+            
+            // Accessibility: Close modal on backdrop click
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) {
+                    hideModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

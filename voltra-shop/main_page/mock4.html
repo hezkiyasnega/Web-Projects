@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Voltra | Tech & Gadgets Store" data-es="Voltra | Tienda de Tecnología y Gadgets">Voltra | Tech & Gadgets Store</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define color variables for consistency */
+        :root {
+            --color-dark-bg: #0f172a; /* Slate 900 */
+            --color-dark-surface: #1e293b; /* Slate 800 */
+            --color-primary-blue: #3b82f6; /* Blue 500 */
+            --color-secondary-orange: #f97316; /* Orange 500 */
+            --color-text-light: #f1f5f9; /* Slate 100 */
+            --primary-color: #00B8D4; /* Bright Cyan - Used for Slider/Highlights */
+            --color-dark-card: #334155; /* Slate 700 */
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --color-text-muted: #94a3b8; /* Slate 400 */
+        }
+
+        /* Base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-dark-bg);
+            color: var(--color-text-light);
+            margin: 0;
+            padding: 0;
+            display: block; 
+            min-height: auto;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--color-dark-surface);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Updated Logo Styles */
+        .logo {
+            flex-shrink: 0;
+            font-size: 0; 
+            line-height: 0;
+        }
+        .logo-image {
+            height: 48px; 
+            width: auto;
+            object-fit: contain; 
+            padding: 2px;
+        }
+
+        /* Search Bar */
+        .search-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 2rem;
+            background-color: var(--color-dark-card); 
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            height: 40px;
+        }
+        @media (max-width: 768px) {
+            .search-container { display: none; }
+        }
+
+        .search-input {
+            flex-grow: 1;
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--color-text-light);
+            outline: none;
+        }
+
+        .search-button {
+            background-color: var(--color-primary-blue);
+            color: white;
+            padding: 0 1rem;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+        .search-button:hover { background-color: #2563eb; }
+
+
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .nav-link {
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: color 0.2s;
+        }
+        .nav-link:hover { color: var(--color-primary-blue); }
+
+        .cart {
+            font-weight: 700;
+            color: #fcd34d; /* Amber 300 */
+        }
+
+        /* Dropdown Base Styles (Used for Language and Account) */
+        .dropdown-container {
+            position: relative;
+            z-index: 30;
+        }
+
+        .dropdown-trigger {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius-md);
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .dropdown-trigger:hover { background-color: var(--color-dark-card); }
+
+        .flag-icon {
+            width: 1.25rem;
+            height: 0.875rem;
+            border-radius: 2px;
+            margin-right: 0.25rem;
+        }
+
+        .modal-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.75rem;
+            background-color: var(--color-dark-surface);
+            padding: 1.25rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--color-dark-card);
+            min-width: 280px;
+            z-index: 40;
+        }
+
+        /* Account Button Specific Styling */
+        .account-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 9999px; 
+            transition: background-color 0.2s;
+            color: var(--color-text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .account-btn:hover { background-color: var(--color-dark-card); }
+        
+        /* Account Dropdown specific width */
+        .account-modal {
+            min-width: 300px;
+            right: -10px; 
+        }
+        
+        /* Hide element utility */
+        .hidden { display: none !important; }
+
+        /* --- Slider Styles --- */
+        #highlight-slider {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 400px; 
+            background-color: var(--color-dark-surface);
+        }
+
+        .slider-wrapper {
+            display: flex;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+        }
+
+        .slider-item {
+            flex-shrink: 0;
+            width: 33.333%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .slider-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 5%;
+            background: linear-gradient(90deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.6) 40%, rgba(15, 23, 42, 0) 100%);
+            color: white;
+            text-align: left;
+        }
+
+        .slider-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        .slider-content p {
+            font-size: 1.125rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            color: #d1d5db;
+        }
+
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 1rem 0.75rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: background-color 0.2s, opacity 0.2s;
+            opacity: 0.7;
+            border-radius: 0; 
+        }
+        .slider-nav:hover { background: rgba(0, 0, 0, 0.8); opacity: 1; }
+        #prev-slide { left: 0; }
+        #next-slide { right: 0; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.5rem 1rem;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 9999px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: #9ca3af;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .dot.active { 
+            background-color: var(--primary-color);
+            transform: scale(1.4);
+            box-shadow: 0 0 5px var(--primary-color);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            #highlight-slider { height: 280px; }
+            .slider-content h2 { font-size: 1.875rem; }
+            .slider-content p { font-size: 0.875rem; margin-bottom: 1rem; }
+            .slider-content button { padding: 0.6rem 1.2rem; font-size: 0.875rem; }
+        }
+
+        /* --- General Section & Card Styles --- */
+        .section {
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: var(--radius-lg);
+        }
+        .section-primary {
+            background-color: var(--color-dark-surface);
+        }
+        .section-accent {
+            background-color: #1f2d40; 
+        }
+
+        .heading-xl {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid var(--color-primary-blue);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        .heading-lg {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #475569; 
+            padding-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--color-primary-blue);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .scroll-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 1.5rem;
+            padding-bottom: 1rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-primary-blue) transparent;
+        }
+
+        /* Category Card Styles */
+        .category-card {
+            min-width: 280px;
+            max-width: 280px;
+            height: 350px; 
+            background-color: var(--color-dark-card); 
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .category-card-inner {
+            position: relative;
+            height: 100%;
+            width: 100%;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .category-content-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 1rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0));
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            height: 100%;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem; 
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.25rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+        }
+
+        .category-card p {
+            font-size: 0.875rem;
+            color: #ccc;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Specific styles for the "accent" category cards, e.g., Home & Kitchen */
+        .category-card.accent {
+            height: 300px; 
+            min-width: 280px;
+            max-width: 280px;
+            background-color: var(--color-dark-surface);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        .category-card.accent img {
+            height: 100%;
+        }
+
+        .category-card.accent h3 {
+            color: var(--color-secondary-orange);
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-shadow: none;
+        }
+        .category-card.accent p {
+             text-shadow: none;
+        }
+        .category-card.accent .category-content-overlay {
+            height: auto;
+            position: static;
+            background: none;
+            padding: 0.75rem;
+        }
+        
+        .action-button {
+            display: block;
+            width: fit-content;
+            margin-top: 1.5rem;
+            margin-left: auto;
+            margin-right: auto;
+            background-color: var(--color-secondary-orange);
+            color: var(--color-dark-bg);
+            font-weight: 700;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 150ms, transform 0.1s;
+            border: none;
+            cursor: pointer;
+        }
+        .action-button:hover {
+            background-color: #e68a00;
+            transform: translateY(-2px);
+        }
+
+        /* --- Grid Layouts --- */
+        .grid-layout-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem; 
+        }
+        @media (min-width: 1024px) {
+            .grid-layout-2 { grid-template-columns: 1fr 1fr; }
+        }
+
+        .grid-layout-3-md {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem; 
+        }
+        @media (min-width: 768px) {
+            .grid-layout-3-md { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .nested-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem; 
+        }
+        @media (min-width: 640px) {
+            .nested-grid-3 { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .inner-card {
+            background-color: var(--color-dark-card);
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            font-size: 0.875rem;
+            transition: background-color 150ms;
+        }
+        .inner-card:hover {
+            background-color: #4b5563; 
+        }
+        .inner-card img { 
+            width: 100%;
+            height: 10rem;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+        .inner-card p {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+
+        .product-link-card {
+            flex-shrink: 0;
+            width: 8rem;
+            text-align: center;
+            font-size: 0.75rem; 
+            font-weight: 500;
+        }
+        .product-link-card img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-md);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            margin-bottom: 0.5rem;
+            transition: transform 300ms;
+            border: 2px solid rgba(0, 184, 212, 0.5);
+        }
+        .product-link-card img:hover {
+            transform: scale(1.05);
+        }
+        .product-link-card p {
+            font-size: 0.75rem;
+            color: var(--color-primary-blue);
+        }
+
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border-top: 1px solid #374151;
+            color: var(--color-text-muted); 
+            font-size: 0.875rem;
+            margin-top: 2rem;
+        }
+
+        /* Language Dropdown Custom Styles */
+        .lang-option-label {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .lang-option-label:hover {
+            background-color: var(--color-dark-card);
+        }
+        .lang-radio {
+            accent-color: var(--color-primary-blue);
+        }
+
+        /* Highlighted link styles for section links */
+        .highlighted-link {
+            cursor: pointer;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-decoration: none; 
+            color: inherit; 
+        }
+
+        .highlighted-link:hover {
+            color: #ffffff; 
+        }
+        
+        /* Modal Styles (Simulated Alert) */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            opacity: 1;
+            transition: opacity 300ms;
+        }
+        .modal-overlay.fade-out {
+            opacity: 0;
+        }
+        .modal-content {
+            background-color: var(--color-dark-surface);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            max-width: 28rem;
+            width: 90%;
+            border: 2px solid var(--color-primary-blue);
+            transform: scale(1);
+            transition: transform 300ms;
+        }
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-primary-blue);
+            margin-bottom: 0.75rem;
+        }
+        .modal-message {
+            color: #d1d5db; 
+            margin-bottom: 1rem;
+        }
+        .modal-close-btn {
+            width: 100%;
+            background-color: var(--color-secondary-orange);
+            color: #1f2937;
+            padding: 0.5rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            transition: background-color 150ms;
+            border: none;
+            cursor: pointer;
+        }
+        .modal-close-btn:hover {
+            background-color: #e68a00;
+        }
+        
+        /* Specific text highlighting styles */
+        #audio-immersion-text, #mechanical-keys-text, #ultrawide-display-text, #streaming-cam-text {
+            cursor: pointer;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        #audio-immersion-text:hover { color: #ffffff; background-color: #0077ff; }
+        #mechanical-keys-text:hover { color: #ffffff; background-color: #ff6600; }
+        #ultrawide-display-text:hover { color: #fff; background-color: #00cc99; }
+        #streaming-cam-text:hover { color: #fff; background-color: #cc0000; }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <img src="logo.jpg" 
+                     alt="Voltra Tech Logo - Lightning Bolt" 
+                     class="logo-image" 
+                >
+            </div>
+            <div class="search-container">
+                <input type="text" 
+                       id="search-input"
+                       data-en-placeholder="Search tech, gadgets, components, and more..." 
+                       data-es-placeholder="Buscar tecnología, gadgets, componentes y más..."
+                       placeholder="Search tech, gadgets, components, and more..." 
+                       class="search-input">
+                
+                <button id="search-button" 
+                        aria-label="Search"
+                        class="search-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="nav-menu">
+                
+                <div class="dropdown-container">
+                    <button id="lang-dropdown-trigger" class="dropdown-trigger" aria-expanded="false" aria-controls="lang-modal">
+                        <img src="https://flagcdn.com/us.svg" id="current-flag" class="flag-icon" alt="US Flag">
+                        <span id="current-lang-code">EN</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16" style="margin-left: 0.25rem;">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <div id="lang-modal" class="modal-dropdown hidden">
+                        <p class="font-bold text-sm mb-3" data-en="Change language" data-es="Cambiar idioma">Change language <a href="#" class="text-primary-blue hover:underline font-normal text-xs ml-1" data-en="Learn more" data-es="Saber más" style="font-weight: 400; font-size: 0.75rem; margin-left: 0.25rem; color: var(--color-primary-blue);">Learn more</a></p>
+
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label class="lang-option-label">
+                                <input type="radio" name="language" value="en" class="lang-radio" checked>
+                                <span style="margin-left: 0.5rem; font-size: 0.875rem;">English - EN</span>
+                            </label>
+                            <label class="lang-option-label">
+                                <input type="radio" name="language" value="es" class="lang-radio">
+                                <span style="margin-left: 0.5rem; font-size: 0.875rem;">español - ES</span>
+                            </label>
+                            <label class="lang-option-label" style="opacity: 0.5;">
+                                <input type="radio" name="language" value="ar" class="lang-radio lang-radio-disabled" disabled>
+                                <span style="margin-left: 0.5rem; font-size: 0.875rem;">العربية - AR</span>
+                            </label>
+                            <label class="lang-option-label" style="opacity: 0.5;">
+                                <input type="radio" name="language" value="de" class="lang-radio lang-radio-disabled" disabled>
+                                <span style="margin-left: 0.5rem; font-size: 0.875rem;">Deutsch - DE</span>
+                            </label>
+                            <label class="lang-option-label" style="opacity: 0.5;">
+                                <input type="radio" name="language" value="zh" class="lang-radio lang-radio-disabled" disabled>
+                                <span style="margin-left: 0.5rem; font-size: 0.875rem;">中文 (简体) - ZH</span>
+                            </label>
+                        </div>
+
+                        <div style="border-top: 1px solid #334155; margin: 0.75rem 0;"></div>
+
+                        <p class="font-bold text-sm mb-3" data-en="Change currency" data-es="Cambiar moneda">Change currency <a href="#" class="text-primary-blue hover:underline font-normal text-xs ml-1" data-en="Learn more" data-es="Saber más" style="font-weight: 400; font-size: 0.75rem; margin-left: 0.25rem; color: var(--color-primary-blue);">Learn more</a></p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: 0.875rem;">
+                            <span>$ - USD US Dollar</span>
+                            <a href="#" style="color: var(--color-primary-blue);" data-en="Change" data-es="Cambiar">Change</a>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem;">
+                            <img src="https://flagcdn.com/us.svg" class="flag-icon" alt="US Flag" style="height: 0.875rem; width: 1.25rem;">
+                            <p data-en="You are shopping on " data-es="Estás comprando en ">You are shopping on <span style="font-weight: 600;">Voltra.com</span></p>
+                        </div>
+                        <a href="#" style="color: var(--color-primary-blue); font-size: 0.875rem; margin-top: 0.75rem; display: block;" data-en="Change country/region." data-es="Cambiar país/región.">Change country/region.</a>
+                    </div>
+                </div>
+
+                <div class="dropdown-container">
+                    <button id="account-dropdown-trigger" class="account-btn p-2" aria-expanded="false" aria-controls="account-modal">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                    </button>
+
+                    <div id="account-modal" class="modal-dropdown account-modal hidden">
+                        <p class="text-xl font-bold mb-3">Hello, User!</p>
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="action-button w-full" style="padding: 0.5rem 1rem; background-color: var(--color-primary-blue);" data-en="Sign In" data-es="Iniciar Sesión">Sign In</button>
+                            <button class="action-button w-full" style="padding: 0.5rem 1rem; background-color: #475569; color: white;" data-en="Sign Up" data-es="Registrarse">Sign Up</button>
+                        </div>
+                        
+                        <div style="border-top: 1px solid #334155; margin: 1rem 0;"></div>
+
+                        <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem;">
+                            <li class="mb-2"><a href="#" class="nav-link hover:text-primary-blue">Your Orders</a></li>
+                            <li class="mb-2"><a href="#" class="nav-link hover:text-primary-blue">Your Recommendations</a></li>
+                            <li class="mb-2"><a href="#" class="nav-link hover:text-primary-blue">Your Prime</a></li>
+                            <li class="mb-2"><a href="#" class="nav-link hover:text-primary-blue">Customer Service</a></li>
+                            <li class="mb-2"><a href="#" class="nav-link hover:text-primary-blue">Manage Account</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <a href="#" class="nav-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1 cart" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24" style="color: #fcd34d;">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span class="cart">Cart</span> 
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div id="highlight-slider">
+            <div class="slider-wrapper" style="width: 300%; transform: translateX(0%);">
+                
+                <div class="slider-item">
+                    <img src="https://images.unsplash.com/photo-1627843231174-839352e6c867?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Gaming Headset and Keyboard setup" class="slider-image">
+                    <div class="slider-content">
+                        <h2>New Arrivals!</h2>
+                        <p class="text-xl max-w-lg">The latest tech gadgets are here, featuring faster chips and improved design. Get up to <span class="text-secondary-orange font-bold">40% OFF</span> on selected items!</p>
+                        <a href="#" class="action-button" style="background-color: var(--primary-color); color: var(--color-dark-bg);">Shop Now</a>
+                    </div>
+                </div>
+                
+                <div class="slider-item">
+                    <img src="https://images.unsplash.com/photo-1542438676-e827b5883833?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Person working on a sleek laptop and monitor" class="slider-image">
+                    <div class="slider-content">
+                        <h2>Productivity Power-Up</h2>
+                        <p class="text-xl max-w-lg">Upgrade your home office with our top-rated monitors and ergonomic accessories. Experience the difference!</p>
+                        <a href="#" class="action-button" style="background-color: var(--primary-color); color: var(--color-dark-bg);">View Laptops & Monitors</a>
+                    </div>
+                </div>
+
+                <div class="slider-item">
+                    <img src="https://images.unsplash.com/photo-1620005527376-7913388a1072?q=80&w=1935&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Smart Home device with a subtle glow" class="slider-image">
+                    <div class="slider-content">
+                        <h2>The Future is Smart Home</h2>
+                        <p class="text-xl max-w-lg">Control your lights, thermostat, and security with a single command. Save energy and gain peace of mind.</p>
+                        <a href="#" class="action-button" style="background-color: var(--primary-color); color: var(--color-dark-bg);">Shop Smart Devices</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <button id="prev-slide" class="slider-nav" aria-label="Previous Slide">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <button id="next-slide" class="slider-nav" aria-label="Next Slide">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+
+            <div class="slider-dots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+            </div>
+        </div>
+        
+        <section class="section section-primary mt-8">
+            <h2 class="heading-xl">Gaming & Streaming Gear</h2>
+            <p class="text-base text-gray-400 mb-6">Boost your setup with our new arrivals!</p>
+            
+            <div class="scroll-container">
+                
+                <a href="#" class="category-card" style="min-width: 250px; max-width: 250px; height: 300px;">
+                    <img src="https://images.unsplash.com/photo-1546435345-429813c0af47?q=80&w=1935&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Gaming Headset" style="object-position: center 30%;">
+                    <div class="category-content-overlay">
+                        <h3>Immersive Audio</h3>
+                        <p>Experience true positional sound with <span id="audio-immersion-text" class="highlighted-link text-blue-400">Pro-Grade Audio Immersion</span>.</p>
+                    </div>
+                </a>
+
+                <a href="#" class="category-card" style="min-width: 250px; max-width: 250px; height: 300px;">
+                    <img src="https://images.unsplash.com/photo-1627843111003-ad8194c489b4?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="RGB Mechanical Keyboard" style="object-position: center 70%;">
+                    <div class="category-content-overlay">
+                        <h3>RGB Keyboard</h3>
+                        <p>Ultra-fast response with <span id="mechanical-keys-text" class="highlighted-link text-orange-400">Tactile Mechanical Keys</span>.</p>
+                    </div>
+                </a>
+
+                <a href="#" class="category-card" style="min-width: 250px; max-width: 250px; height: 300px;">
+                    <img src="https://images.unsplash.com/photo-1605806297380-60b543b35582?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Ultrawide Gaming Monitor" style="object-position: center 40%;">
+                    <div class="category-content-overlay">
+                        <h3>Ultrawide Display</h3>
+                        <p>Dominate the battlefield on a breathtaking <span id="ultrawide-display-text" class="highlighted-link text-teal-400">High-Refresh Ultrawide Display</span>.</p>
+                    </div>
+                </a>
+
+                <a href="#" class="category-card" style="min-width: 250px; max-width: 250px; height: 300px;">
+                    <img src="https://images.unsplash.com/photo-1616782255476-c4d6ed32658c?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Streaming Webcam" style="object-position: center 30%;">
+                    <div class="category-content-overlay">
+                        <h3>Pro Streaming Cam</h3>
+                        <p>Crystal clear video for your streams with a <span id="streaming-cam-text" class="highlighted-link text-red-400">4K Streaming Webcam</span>.</p>
+                    </div>
+                </a>
+                
+                <a href="#" class="category-card" style="min-width: 250px; max-width: 250px; height: 300px;">
+                    <img src="https://images.unsplash.com/photo-1598209867512-401d368e52e4?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Gaming Mouse">
+                    <div class="category-content-overlay">
+                        <h3>Precision Mouse</h3>
+                        <p>Zero latency, maximum control.</p>
+                    </div>
+                </a>
+
+            </div>
+            
+            <a href="#" class="action-button mt-6">Shop all Gaming Gear</a>
+        </section>
+
+        <div class="grid-layout-2">
+            
+            <section class="section section-primary">
+                <h2 class="heading-lg">Budget Tech & Accessories</h2>
+                <div class="nested-grid-3">
+                    
+                    <a href="#" class="inner-card">
+                        <img src="https://via.placeholder.com/150x160?text=USB+C+Hub" alt="USB C Hub">
+                        <p>USB-C Hubs</p>
+                    </a>
+                    <a href="#" class="inner-card">
+                        <img src="https://via.placeholder.com/150x160?text=Fast+Chargers" alt="Fast Chargers">
+                        <p>Wall Chargers</p>
+                    </a>
+                    <a href="#" class="inner-card">
+                        <img src="https://via.placeholder.com/150x160?text=Mousepad" alt="RGB Mousepad">
+                        <p>RGB Mousepad</p>
+                    </a>
+                    <a href="#" class="inner-card">
+                        <img src="https://via.placeholder.com/150x160?text=Cable+Sleeves" alt="Cable Sleeves">
+                        <p>Cable Sleeves</p>
+                    </a>
+                    <a href="#" class="inner-card">
+                        <img src="https://via.placeholder.com/150x160?text=Laptop+Stands" alt="Laptop Stands">
+                        <p>Laptop Stands</p>
+                    </a>
+                    <a href="#" class="inner-card">
+                        <img src="https://via.placeholder.com/150x160?text=External+SSDs" alt="External SSDs">
+                        <p>External SSDs</p>
+                    </a>
+                </div>
+            </section>
+
+            <section class="section section-primary">
+                <h2 class="heading-lg">Emerging Tech Trends</h2>
+                <div class="grid grid-cols-3 gap-3">
+                    
+                    <a href="#" class="inner-card" style="background-color: #ef4444;"> <h3 class="font-bold text-lg mb-0">AI</h3>
+                        <p class="text-sm">AI Integration</p>
+                    </a>
+                    <a href="#" class="inner-card" style="background-color: #8b5cf6;"> <h3 class="font-bold text-lg mb-0">VR</h3>
+                        <p class="text-sm">VR & AR Headsets</p>
+                    </a>
+                    <a href="#" class="inner-card" style="background-color: #10b981;"> <h3 class="font-bold text-lg mb-0">Eco</h3>
+                        <p class="text-sm">Sustainable Tech</p>
+                    </a>
+                    <a href="#" class="inner-card" style="background-color: #f59e0b;"> <h3 class="font-bold text-lg mb-0">Wearable</h3>
+                        <p class="text-sm">Wearable Health</p>
+                    </a>
+                    <a href="#" class="inner-card" style="background-color: #3b82f6;"> <h3 class="font-bold text-lg mb-0">Home</h3>
+                        <p class="text-sm">Smart Home Security</p>
+                    </a>
+                    <a href="#" class="inner-card" style="background-color: #ec4899;"> <h3 class="font-bold text-lg mb-0">Mesh</h3>
+                        <p class="text-sm">Fast Grid Networking</p>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <section class="section section-accent">
+            <h2 class="heading-xl" style="border-bottom-color: var(--color-secondary-orange);">Modern Home & Kitchen</h2>
+            <p class="text-base text-gray-400 mb-6">Tech that makes life easier.</p>
+            
+            <div class="grid-layout-3-md">
+                
+                <a href="#" class="category-card accent" style="background-color: #f97316; height: 300px; max-width: none;">
+                    <div class="category-card-inner" style="display: flex; flex-direction: column; justify-content: flex-end;">
+                        <div class="category-content-overlay">
+                            <h3 class="text-2xl font-extrabold text-white mb-1">Smart Fridge</h3>
+                            <p class="text-white text-base">Order groceries right from your door.</p>
+                        </div>
+                        <img src="https://via.placeholder.com/300x200?text=Smart+Fridge" alt="Smart Fridge" style="height: 200px; object-fit: contain;">
+                    </div>
+                </a>
+
+                <a href="#" class="category-card accent" style="background-color: #0ea5e9; height: 300px; max-width: none;">
+                    <div class="category-card-inner" style="display: flex; flex-direction: column; justify-content: flex-end;">
+                        <div class="category-content-overlay">
+                            <h3 class="text-2xl font-extrabold text-white mb-1">Robot Vacuum</h3>
+                            <p class="text-white text-base">Intelligent mapping for a cleaner home.</p>
+                        </div>
+                        <img src="https://via.placeholder.com/300x200?text=Robot+Vacuum" alt="Robot Vacuum" style="height: 200px; object-fit: contain;">
+                    </div>
+                </a>
+
+                <div class="grid grid-cols-1 gap-4" style="max-width: none;">
+                    
+                    <a href="#" class="category-card accent" style="background-color: #6366f1; height: 142px; max-width: none;">
+                        <div class="category-card-inner" style="display: flex; align-items: center;">
+                            <img src="https://via.placeholder.com/100x100?text=Air+Fryer" alt="Air Fryer" style="height: 100px; width: 100px; object-fit: contain;">
+                            <div class="category-content-overlay" style="padding: 0.5rem 1rem;">
+                                <h3 class="text-xl font-bold text-white mb-0">Air Fryer</h3>
+                                <p class="text-white text-sm">Healthy and fast cooking.</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="#" class="category-card accent" style="background-color: #a855f7; height: 142px; max-width: none;">
+                        <div class="category-card-inner" style="display: flex; align-items: center;">
+                            <img src="https://via.placeholder.com/100x100?text=Washer+Dryer" alt="Washer Dryer" style="height: 100px; width: 100px; object-fit: contain;">
+                            <div class="category-content-overlay" style="padding: 0.5rem 1rem;">
+                                <h3 class="text-xl font-bold text-white mb-0">Washer Dryer</h3>
+                                <p class="text-white text-sm">All-in-one laundry solutions.</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <a href="#" class="action-button mt-6">Shop all Home & Kitchen</a>
+        </section>
+
+        <section class="section section-primary">
+            <h2 class="heading-xl">Voltra Top Rated Gadgets</h2>
+            
+            <div class="scroll-container">
+                
+                <a href="#" class="product-link-card">
+                    <img src="https://via.placeholder.com/128x128?text=Mini+Drone" alt="Mini Drone">
+                    <p>Mini Drone</p>
+                </a>
+                
+                <a href="#" class="product-link-card">
+                    <img src="https://via.placeholder.com/128x128?text=Smart+Pen" alt="Smart Pen">
+                    <p>Smart Pen</p>
+                </a>
+                
+                <a href="#" class="product-link-card">
+                    <img src="https://via.placeholder.com/128x128?text=Router" alt="Router">
+                    <p>Router</p>
+                </a>
+
+                <a href="#" class="product-link-card">
+                    <img src="https://via.placeholder.com/128x128?text=SSD" alt="SSD">
+                    <p>SSD</p>
+                </a>
+
+                <a href="#" class="product-link-card">
+                    <img src="https://via.placeholder.com/128x128?text=Tracker" alt="Tracker">
+                    <p>Tracker</p>
+                </a>
+
+                <a href="#" class="product-link-card">
+                    <img src="https://via.placeholder.com/128x128?text=Earbuds" alt="Earbuds">
+                    <p>Earbuds</p>
+                </a>
+
+                <a href="#" class="product-link-card">
+                    <img src="https://via.placeholder.com/128x128?text=Projector" alt="Projector">
+                    <p>Projector</p>
+                </a>
+                
+                </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        &copy; 2025 Voltra Tech. All rights reserved. | <a href="#" style="color: var(--color-primary-blue);">Privacy Policy</a> | <a href="#" style="color: var(--color-primary-blue);">Terms of Service</a>
+    </footer>
+
+    <script>
+        // --- Slider Logic ---
+        const sliderWrapper = document.querySelector('.slider-wrapper');
+        const slides = document.querySelectorAll('.slider-item');
+        const prevButton = document.getElementById('prev-slide');
+        const nextButton = document.getElementById('next-slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+        let currentIndex = 0;
+
+        function updateSlider() {
+            // Calculate the percentage to shift the wrapper
+            const offset = -currentIndex * (100 / (totalSlides / 3)) / totalSlides;
+            sliderWrapper.style.transform = `translateX(${offset}%)`;
+
+            // Update dots
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            updateSlider();
+        }
+
+        prevButton.addEventListener('click', () => {
+            currentIndex = (currentIndex > 0) ? currentIndex - 1 : totalSlides - 1;
+            updateSlider();
+        });
+
+        nextButton.addEventListener('click', () => {
+            currentIndex = (currentIndex < totalSlides - 1) ? currentIndex + 1 : 0;
+            updateSlider();
+        });
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                const index = parseInt(e.target.dataset.slide);
+                goToSlide(index);
+            });
+        });
+
+        // Auto-slide functionality (optional)
+        // let autoSlide = setInterval(() => {
+        //     currentIndex = (currentIndex < totalSlides - 1) ? currentIndex + 1 : 0;
+        //     updateSlider();
+        // }, 5000); 
+
+        // --- Dropdown Logic ---
+        function setupDropdown(triggerId, modalId) {
+            const trigger = document.getElementById(triggerId);
+            const modal = document.getElementById(modalId);
+
+            trigger.addEventListener('click', () => {
+                const isExpanded = trigger.getAttribute('aria-expanded') === 'true' || false;
+                trigger.setAttribute('aria-expanded', !isExpanded);
+                modal.classList.toggle('hidden');
+            });
+
+            // Close when clicking outside
+            document.addEventListener('click', (event) => {
+                if (!trigger.contains(event.target) && !modal.contains(event.target)) {
+                    modal.classList.add('hidden');
+                    trigger.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        setupDropdown('lang-dropdown-trigger', 'lang-modal');
+        setupDropdown('account-dropdown-trigger', 'account-modal');
+        
+        // Language radio logic
+        document.querySelectorAll('.lang-radio').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const langCode = e.target.value.toUpperCase();
+                document.getElementById('current-lang-code').textContent = langCode;
+                document.getElementById('current-flag').src = `https://flagcdn.com/${e.target.value}.svg`;
+                // Logic for actual language change would go here (update all data-en/data-es attributes)
+                
+                // Close the modal after selection
+                const modal = document.getElementById('lang-modal');
+                const trigger = document.getElementById('lang-dropdown-trigger');
+                modal.classList.add('hidden');
+                trigger.setAttribute('aria-expanded', 'false');
+            });
+        });
+        
+    </script>
+</body>
+</html>
