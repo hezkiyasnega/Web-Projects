@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Voltra | Tech & Gadgets Store" data-es="Voltra | Tienda de Tecnología y Gadgets">Voltra | Tech & Gadgets Store</title>
+    
+    <style>
+        /* Define color variables for consistency */
+        :root {
+            --color-dark-bg: #0f172a; /* Slate 900 */
+            --color-dark-surface: #1e293b; /* Slate 800 */
+            --color-primary-blue: #3b82f6; /* Blue 500 */
+            --color-secondary-orange: #f97316; /* Orange 500 */
+            --color-text-light: #f1f5f9;  
+        }
+
+        /* Base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-dark-bg);
+            color: var(--color-text-light);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--color-dark-surface);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Logo Styles */
+        .logo {
+            flex-shrink: 0;
+            font-size: 0; 
+            line-height: 0;
+        }
+        .logo-image {
+            height: 60px;
+            width: 150px;
+            object-fit: cover;
+            padding: 2px;
+        }
+
+        /* Search Bar */
+        .search-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 2rem;
+            background-color: #334155;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            height: 40px;
+        }
+        @media (max-width: 768px) {
+            .search-container { display: none; }
+        }
+
+        .search-input {
+            flex-grow: 1;
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--color-text-light);
+            outline: none;
+        }
+
+        .search-button {
+            background-color: var(--color-primary-blue);
+            color: white;
+            padding: 0 1rem;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+        .search-button:hover { background-color: #2563eb; }
+
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .nav-link {
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: color 0.2s;
+        }
+        .nav-link:hover { color: var(--color-primary-blue); }
+
+        .cart {
+            font-weight: 700;
+            color: #fcd34d;
+        }
+
+        /* Dropdown Base Styles */
+        .dropdown-container {
+            position: relative;
+            z-index: 30;
+        }
+
+        .dropdown-trigger {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            color: var(--color-text-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .dropdown-trigger:hover { background-color: #334155; }
+
+        .flag-icon {
+            width: 1.25rem;
+            height: 0.875rem;
+            border-radius: 2px;
+            margin-right: 0.25rem;
+        }
+
+        .modal-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.75rem;
+            background-color: var(--color-dark-surface);
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            border: 1px solid #334155;
+            min-width: 280px;
+            z-index: 40;
+        }
+
+        /* Account Button Specific Styling */
+        .account-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 9999px;
+            transition: background-color 0.2s;
+            color: var(--color-text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .account-btn:hover { background-color: #334155; }
+        
+        /* Account Dropdown specific width */
+        .account-modal {
+            min-width: 320px;
+            right: -10px;
+            padding: 0;
+        }
+        
+        /* Hide element utility */
+        .hidden { display: none !important; }
+
+        /* UPDATED LOGGED-IN ACCOUNT DROPDOWN STYLES */
+        .account-section {
+            padding: 1.5rem;
+            border-bottom: 1px solid #334155;
+        }
+
+        .account-section:last-child {
+            border-bottom: none;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .user-avatar {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .user-details {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--color-text-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .user-email {
+            font-size: 0.875rem;
+            color: #94a3b8;
+        }
+
+        .manage-account-btn {
+            width: 100%;
+            background-color: #334155;
+            color: var(--color-text-light);
+            border: 1px solid #475569;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 1rem;
+        }
+
+        .manage-account-btn:hover {
+            background-color: #475569;
+            border-color: #64748b;
+        }
+
+        .account-link {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 0;
+            color: var(--color-text-light);
+            text-decoration: none;
+            transition: color 0.2s;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+
+        .account-link:hover {
+            color: var(--color-primary-blue);
+        }
+
+        .account-link svg {
+            margin-right: 0.75rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .voltra-plus-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .language-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            font-size: 0.875rem;
+        }
+
+        .language-select {
+            background: none;
+            border: none;
+            color: var(--color-primary-blue);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .logout-section {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #334155;
+            background-color: #1e293b;
+        }
+
+        .logout-btn {
+            width: 100%;
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .logout-btn:hover {
+            background-color: #b91c1c;
+        }
+
+        /* Slider Styles */
+        #highlight-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slider-item {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .slider-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slider-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .slider-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .slider-content p {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 10;
+            transition: background 0.3s;
+        }
+        .slider-nav:hover { background: rgba(0, 0, 0, 0.8); }
+        #prev-slide { left: 1rem; }
+        #next-slide { right: 1rem; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .dot.active { background-color: white; }
+
+        /* General Section & Card Styles */
+        .section {
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 1rem;
+        }
+        .section-primary {
+            background-color: var(--color-dark-surface);
+        }
+        .section-accent {
+            background-color: #1f2d40;
+        }
+
+        .heading-xl {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid var(--color-primary-blue);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        .heading-lg {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #475569;
+            padding-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--color-primary-blue);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .scroll-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 1.5rem;
+            padding-bottom: 1rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-primary-blue) transparent;
+        }
+
+        /* Category Card Styles */
+        .category-card {
+            min-width: 280px;
+            max-width: 280px;
+            height: 350px;
+            background-color: #334155;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .category-card-inner {
+            position: relative;
+            height: 100%;
+            width: 100%;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .category-content-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 1rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0));
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            height: 100%;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.25rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+        }
+
+        .category-card p {
+            font-size: 0.875rem;
+            color: #ccc;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+        }
+
+        .category-card.accent {
+            height: 300px; 
+            min-width: 280px;
+            max-width: 280px;
+            background-color: #1e293b;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        .category-card.accent img {
+            height: 100%;
+        }
+
+        .category-card.accent h3 {
+            color: var(--color-secondary-orange);
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-shadow: none;
+        }
+        .category-card.accent p {
+             text-shadow: none;
+        }
+        .category-card.accent .category-content-overlay {
+            height: auto;
+            position: static;
+            background: none;
+            padding: 0.75rem;
+        }
+        
+        .action-button {
+            display: block;
+            width: fit-content;
+            margin-top: 2rem;
+            margin-left: auto;
+            margin-right: auto;
+            background-color: var(--color-primary-blue);
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .action-button:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .grid-layout-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        @media (max-width: 1024px) {
+            .grid-layout-2 { grid-template-columns: 1fr; }
+        }
+
+        .grid-layout-3-md {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        @media (max-width: 1024px) {
+            .grid-layout-3-md { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+            .grid-layout-3-md { grid-template-columns: 1fr; }
+        }
+        
+        .nested-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+        @media (max-width: 768px) {
+            .nested-grid-3 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .inner-card {
+            background-color: #334155;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+        .inner-card img { border-radius: 0.25rem; }
+
+        .product-link-card {
+            min-width: 140px;
+            text-align: center;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .product-link-card img {
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            margin-top: 2rem;
+        }
+
+        /* Language Dropdown Custom Styles */
+        .lang-option-label {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .lang-option-label:hover {
+            background-color: #334155;
+        }
+        .lang-radio {
+            accent-color: var(--color-primary-blue);
+        }
+
+        /* Highlighted link styles */
+        .highlighted-link {
+            cursor: pointer;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .highlighted-link:hover {
+            color: #ffffff;
+        }
+
+        .product-link-card {
+            flex-shrink: 0;
+            width: 8rem;
+            text-align: center;
+        }
+        .product-link-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            margin-bottom: 0.5rem;
+            transition: transform 300ms;
+            border: 2px solid rgba(0, 184, 212, 0.5);
+        }
+        .product-link-card img:hover {
+            transform: scale(1.05);
+        }
+        .product-link-card p {
+            font-size: 0.75rem;
+            color: var(--color-primary-blue);
+        }
+
+        /* Custom Modal Styles */
+        #custom-modal {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            opacity: 0;
+            transition: opacity 300ms;
+        }
+
+        #custom-modal:not(.hidden) {
+            opacity: 1;
+        }
+
+        #custom-modal > div {
+            background-color: var(--color-dark-surface);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            max-width: 24rem;
+            width: 90%;
+            transform: scale(0.95);
+            transition: transform 300ms;
+        }
+
+        #custom-modal:not(.hidden) > div {
+            transform: scale(1);
+        }
+
+        /* Hover effects for category cards */
+        #audio-immersion-text,
+        #mechanical-keys-text,
+        #ultrawide-display-text,
+        #streaming-cam-text {
+            cursor: pointer;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        #audio-immersion-text:hover { color: #fff; background-color: #0077ff; }
+        #mechanical-keys-text:hover { color: #fff; background-color: #ff6600; }
+        #ultrawide-display-text:hover { color: #fff; background-color: #00cc99; }
+        #streaming-cam-text:hover { color: #fff; background-color: #cc0000; }
+
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <div class="logo">
+            <img src="https://placehold.co/100x40/0077c9/ffffff?text=VOLTRA" 
+                 alt="Voltra Tech Logo" 
+                 class="logo-image">
+        </div>
+        
+        <div class="search-container">
+            <input type="text" 
+                   id="search-input"
+                   data-en-placeholder="Search tech, gadgets, components, and more..." 
+                   data-es-placeholder="Buscar tecnología, gadgets, componentes y más..."
+                   placeholder="Search tech, gadgets, components, and more..." 
+                   class="search-input">
+            
+            <button id="search-button" 
+                    aria-label="Search"
+                    class="search-button">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </button>
+        </div>
+
+        <nav class="nav-menu">
+            
+            <!-- Language Dropdown -->
+            <div class="dropdown-container">
+                <button id="lang-dropdown-trigger" class="dropdown-trigger" aria-expanded="false" aria-controls="lang-modal">
+                    <img src="https://flagcdn.com/us.svg" id="current-flag" class="flag-icon" alt="US Flag">
+                    <span id="current-lang-code">EN</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+
+                <div id="lang-modal" class="modal-dropdown hidden">
+                    <p class="font-bold text-sm mb-3" data-en="Change language" data-es="Cambiar idioma">Change language</p>
+
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label class="lang-option-label">
+                            <input type="radio" name="language" value="en" class="lang-radio" data-flag="us" checked>
+                            <span style="margin-left: 0.5rem; font-size: 0.875rem;">English - EN</span>
+                        </label>
+                        <label class="lang-option-label">
+                            <input type="radio" name="language" value="es" class="lang-radio" data-flag="es">
+                            <span style="margin-left: 0.5rem; font-size: 0.875rem;">español - ES</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Link - Updated to redirect to cart.php and removed item count -->
+            <a href="cart.php" class="nav-link cart">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span class="hidden md:inline" data-en="Cart" data-es="Cesta">Cart</span>
+            </a>
+
+            <!-- UPDATED LOGGED-IN ACCOUNT DROPDOWN -->
+            <div class="dropdown-container">
+                <button id="account-dropdown-trigger" class="account-btn" aria-expanded="false" aria-controls="account-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="28" height="28">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.51 0 4.869.756 6.879 2.014M12 12a4 4 0 100-8 4 4 0 000 8zm-2 10h4" />
+                    </svg>
+                </button>
+
+                <div id="account-modal" class="modal-dropdown account-modal hidden">
+                    <!-- User Info Section -->
+                    <div class="account-section">
+                        <div class="user-info">
+                            <div class="user-avatar">
+                                JS
+                            </div>
+                            <div class="user-details">
+                                <div class="user-name">John Smith</div>
+                                <div class="user-email">john.smith@example.com</div>
+                            </div>
+                        </div>
+                        <button class="manage-account-btn" onclick="window.location.href='manage_account.php'" data-en="Manage Your Account" data-es="Gestionar Tu Cuenta">
+                            Manage Your Account
+                        </button>
+                    </div>
+
+                    <!-- Account Links Section -->
+                    <div class="account-section">
+                        <button class="account-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                            </svg>
+                            <span data-en="Purchase History" data-es="Historial de Compras">Purchase History</span>
+                        </button>
+                        
+                        <button class="account-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+                            </svg>
+                            <span data-en="Voltra+" data-es="Voltra+">Voltra+</span>
+                            <span class="voltra-plus-badge">NEW</span>
+                        </button>
+                        
+                        <button class="account-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v1m0 6v1m0-1v1m0-6V7m0 6v1" />
+                            </svg>
+                            <span data-en="Subscriptions" data-es="Suscripciones">Subscriptions</span>
+                        </button>
+                    </div>
+
+                    <!-- Language Section -->
+                    <div class="account-section">
+                        <div class="language-section">
+                            <span data-en="Language" data-es="Idioma">Language</span>
+                            <button class="language-select">
+                                <span data-en="English" data-es="Español">English</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Logout Section -->
+                    <div class="logout-section">
+                        <button class="logout-btn" onclick="handleLogout()" data-en="Sign Out" data-es="Cerrar Sesión">
+                            Sign Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <!-- Highlight Slider Component -->
+    <div id="highlight-slider">
+        <div class="slider-wrapper" id="slider-wrapper">
+            
+            <!-- Slide 1: Primary Promotion -->
+            <div class="slider-item">
+                <img class="slider-image" src="https://placehold.co/1000x400/00B8D4/111111?text=40%25+OFF+CYBER+DEALS" alt="Cyber Sale Event Banner">
+                <div class="slider-content">
+                    <h2 class="text-white">New Arrivals!</h2>
+                    <p>The latest tech gadgets are here, featuring faster chips and improved design.</p>
+                    <button onclick="simulateAction('New Arrivals')" class="bg-white text-gray-900 font-bold py-3 px-6 rounded-full shadow-lg transition duration-300 hover:bg-gray-200">
+                        Shop Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slide 2: Home Appliance Feature -->
+            <div class="slider-item">
+                <img class="slider-image" src="https://placehold.co/1000x400/FF9900/111111?text=SMART+HOME+DEVICES" alt="Smart Home Devices Banner">
+                <div class="slider-content">
+                    <h2 class="text-white">Smart Home Revolution</h2>
+                    <p>Automate your life with the next generation of connected devices and appliances.</p>
+                    <button onclick="simulateAction('Smart Home Revolution')" class="bg-white text-gray-900 font-bold py-3 px-6 rounded-full shadow-lg transition duration-300 hover:bg-gray-200">
+                        Explore Collection
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slide 3: Gaming Launch -->
+            <div class="slider-item">
+                <img class="slider-image" src="https://placehold.co/1000x400/5C6AC4/111111?text=HIGH-FIDELITY+GAMING" alt="High-Fidelity Gaming Banner">
+                <div class="slider-content">
+                    <h2 class="text-white">Ultimate Gaming Gear</h2>
+                    <p>Unleash peak performance with high refresh rate monitors and mechanical keyboards.</p>
+                    <button onclick="simulateAction('Ultimate Gaming Gear')" class="bg-white text-gray-900 font-bold py-3 px-6 rounded-full shadow-lg transition duration-300 hover:bg-gray-200">
+                        View Deals
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button id="prev-slide" class="slider-nav" aria-label="Previous slide">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button id="next-slide" class="slider-nav" aria-label="Next slide">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <!-- Dots Indicator -->
+        <div class="slider-dots" id="slider-dots">
+            <!-- Dots will be generated by JavaScript -->
+        </div>
+    </div>
+    
+    <!-- Custom Modal/Message Box -->
+    <div id="custom-modal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-50">
+        <div class="bg-gray-800 p-8 rounded-lg shadow-xl max-w-sm w-full text-white">
+            <h4 class="text-xl font-bold mb-4 text-center text-cyan-400" id="modal-title"></h4>
+            <p class="mb-6 text-gray-300 text-center" id="modal-message"></p>
+            <button onclick="closeModal()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2 rounded-lg transition duration-200">
+                Got it!
+            </button>
+        </div>
+    </div>
+
+    <!-- Gaming & Streaming Gear Section -->
+    <section class="section section-primary" style="padding: 2rem;">
+        <h2 class="heading-xl" data-en="Gaming & Streaming Gear" data-es="Equipos de Gaming y Streaming">Gaming & Streaming Gear</h2>
+        <p class="badge" data-en="Boost your setup with new arrivals!" data-es="¡Mejora tu equipo con las novedades!">
+            Boost your setup with new arrivals!
+        </p>
+
+        <div class="scroll-container">
+            <div class="category-card" id="audio-immersion-card">
+                <img src="https://placehold.co/600x400/3b82f6/ffffff?text=Gaming+Headset" alt="Gaming Headset">
+                <div class="category-content-overlay">
+                    <h3 id="audio-immersion-text" 
+                        data-en="Audio Immersion" 
+                        data-es="Inmersión de Audio">
+                        Audio Immersion
+                    </h3>
+                    <p data-en="Hear every enemy approach." data-es="Escucha cada acercamiento.">
+                        Hear every enemy approach.
+                    </p>
+                </div>
+            </div>                
+            <div class="category-card" id="mechanical-keys-card">
+                <img src="https://placehold.co/600x400/f97316/ffffff?text=Mechanical+Keyboard" alt="Mechanical Keyboard">
+                <div class="category-content-overlay">
+                    <h3 id="mechanical-keys-text" 
+                        data-en="Mechanical Keys" 
+                        data-es="Teclas Mecánicas">
+                        Mechanical Keys
+                    </h3>
+                    <p data-en="Experience precision typing." data-es="Experimenta una escritura precisa.">
+                        Experience precision typing.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="category-card" id="ultrawide-display-card">
+                <img src="https://placehold.co/600x400/06b6d4/ffffff?text=Ultrawide+Monitor" alt="Ultrawide Monitor">
+                <div class="category-content-overlay">
+                    <h3 id="ultrawide-display-text" 
+                        data-en="Ultrawide Display" 
+                        data-es="Pantalla Ultrapanorámica">
+                        Ultrawide Display
+                    </h3>
+                    <p data-en="Expand your vision." data-es="Expande tu visión.">
+                        Expand your vision.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="category-card" id="streaming-cam-card">
+                <img src="https://placehold.co/600x400/ef4444/ffffff?text=4K+Camera" alt="4K Streaming Camera">
+                <div class="category-content-overlay">
+                    <h3 id="streaming-cam-text" 
+                        data-en="4K Streaming Cam" 
+                        data-es="Cámara de Streaming 4K">
+                        4K Streaming Cam
+                    </h3>
+                    <p data-en="Stream in stunning clarity." data-es="Transmite con una claridad impresionante.">
+                        Stream in stunning clarity.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <button class="action-button" data-en="Shop all Gaming Gear" data-es="Comprar todo Gaming">
+            Shop all Gaming Gear
+        </button>
+    </section>
+
+    <!-- Additional sections would continue here... -->
+
+</main>
+
+<footer class="footer">
+    <p data-en="© 2023 Voltra. All rights reserved. | Privacy Policy | Terms of Service" 
+       data-es="© 2023 Voltra. Todos los derechos reservados. | Política de privacidad | Términos de servicio">
+        © 2023 Voltra. All rights reserved. | Privacy Policy | Terms of Service
+    </p>
+</footer>
+
+<script>
+    // --- Language Switching Logic ---
+    const dataElements = document.querySelectorAll('[data-en], [data-en-placeholder]');
+    const langRadios = document.querySelectorAll('input[name="language"]');
+    const langDropdownTrigger = document.getElementById('lang-dropdown-trigger');
+    const langModal = document.getElementById('lang-modal');
+    const currentLangCode = document.getElementById('current-lang-code');
+    const currentFlag = document.getElementById('current-flag');
+    const searchInput = document.getElementById('search-input');
+
+    let currentLang = 'en';
+
+    // Flags map
+    const flags = {
+        en: 'us',
+        es: 'es',
+    };
+
+    // Function to update texts based on current language
+    function updateTextContent(lang) {
+        dataElements.forEach(element => {
+            const dataKey = element.tagName === 'INPUT' && element.hasAttribute('placeholder')
+                ? `data-${lang}-placeholder`
+                : `data-${lang}`;
+
+            if (element.hasAttribute(dataKey)) {
+                if (element.tagName === 'INPUT' && element.hasAttribute('placeholder')) {
+                    element.placeholder = element.getAttribute(dataKey);
+                } else {
+                    element.textContent = element.getAttribute(dataKey);
+                }
+            }
+        });
+
+        currentLangCode.textContent = lang.toUpperCase();
+        const flagCode = flags[lang] || 'us';
+        currentFlag.src = `https://flagcdn.com/${flagCode}.svg`;
+        currentFlag.alt = `${lang.toUpperCase()} Flag`;
+        
+        // Update document title
+        document.title = document.querySelector('title').getAttribute(`data-${lang}`);
+    }
+
+    // Event listener for language radio buttons
+    langRadios.forEach(radio => {
+        radio.addEventListener('change', (event) => {
+            currentLang = event.target.value;
+            updateTextContent(currentLang);
+            langModal.classList.add('hidden');
+        });
+    });
+
+    // Toggle language modal
+    langDropdownTrigger.addEventListener('click', () => {
+        const isHidden = langModal.classList.toggle('hidden');
+        langDropdownTrigger.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    });
+
+    // --- Account Dropdown Logic ---
+    const accountDropdownTrigger = document.getElementById('account-dropdown-trigger');
+    const accountModal = document.getElementById('account-modal');
+
+    accountDropdownTrigger.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const isHidden = accountModal.classList.toggle('hidden');
+        accountDropdownTrigger.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', (event) => {
+        if (!langDropdownTrigger.contains(event.target) && !langModal.contains(event.target)) {
+            langModal.classList.add('hidden');
+            langDropdownTrigger.setAttribute('aria-expanded', 'false');
+        }
+        if (!accountDropdownTrigger.contains(event.target) && !accountModal.contains(event.target)) {
+            accountModal.classList.add('hidden');
+            accountDropdownTrigger.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    // --- Highlight Slider Logic ---
+    const sliderWrapper = document.getElementById('slider-wrapper');
+    const prevButton = document.getElementById('prev-slide');
+    const nextButton = document.getElementById('next-slide');
+    const dotsContainer = document.getElementById('slider-dots');
+    const slides = document.querySelectorAll('.slider-item');
+    const totalSlides = slides.length;
+    let currentIndex = 0;
+    let slideInterval;
+
+    function updateSlider() {
+        const offset = -currentIndex * 100;
+        sliderWrapper.style.transform = `translateX(${offset}%)`;
+        updateDots();
+    }
+
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateSlider();
+    }
+
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+        updateSlider();
+    }
+
+    // Dot creation and update
+    function createDots() {
+        slides.forEach((_, index) => {
+            const dot = document.createElement('span');
+            dot.classList.add('dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => {
+                currentIndex = index;
+                updateSlider();
+                resetInterval();
+            });
+            dotsContainer.appendChild(dot);
+        });
+    }
+
+    function updateDots() {
+        dotsContainer.querySelectorAll('.dot').forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentIndex);
+        });
+    }
+
+    // Autoplay functionality
+    function startInterval() {
+        slideInterval = setInterval(nextSlide, 5000);
+    }
+
+    function resetInterval() {
+        clearInterval(slideInterval);
+        startInterval();
+    }
+
+    // Initialize
+    if (totalSlides > 0) {
+        createDots();
+        startInterval();
+    }
+
+    prevButton.addEventListener('click', () => {
+        prevSlide();
+        resetInterval();
+    });
+
+    nextButton.addEventListener('click', () => {
+        nextSlide();
+        resetInterval();
+    });
+
+    // --- Custom Modal Logic ---
+    const customModal = document.getElementById('custom-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalMessage = document.getElementById('modal-message');
+
+    window.simulateAction = function(actionName) {
+        showModal(
+            'Action Simulated', 
+            `You clicked to shop for: "${actionName}". In a real store, this would navigate you to the appropriate product page or collection.`
+        );
+    }
+
+    function showModal(title, message) {
+        modalTitle.textContent = title;
+        modalMessage.textContent = message;
+        customModal.classList.remove('hidden');
+    }
+
+    window.closeModal = function() {
+        customModal.classList.add('hidden');
+    }
+
+    // Add logout functionality
+    function handleLogout() {
+        // Close the account dropdown
+        accountModal.classList.add('hidden');
+        accountDropdownTrigger.setAttribute('aria-expanded', 'false');
+        
+        // Show confirmation message
+        showModal('Signed Out', 'You have been successfully signed out. Redirecting to home page...');
+        
+        // In a real application, you would:
+        // 1. Clear session/tokens
+        // 2. Make API call to logout
+        // 3. Redirect to login page
+        
+        // Simulate redirect after 2 seconds
+        setTimeout(() => {
+            // window.location.href = '../login.php'; // Uncomment for actual redirect
+            showModal('Redirect', 'You would be redirected to the login page.');
+        }, 2000);
+    }
+
+    // Initialize text content on load
+    document.addEventListener('DOMContentLoaded', () => {
+        updateTextContent(currentLang);
+    });
+
+</script>
+</body>
+</html>
