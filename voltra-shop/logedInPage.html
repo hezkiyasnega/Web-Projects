@@ -121,6 +121,29 @@
             color: #fcd34d;
         }
 
+        /* Products Button Styling */
+        .products-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+        }
+
+        .products-btn:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(59, 130, 246, 0.4);
+            color: white;
+        }
+
         /* Dropdown Base Styles */
         .dropdown-container {
             position: relative;
@@ -682,7 +705,7 @@
             color: var(--color-primary-blue);
         }
 
-        /* Custom Modal Styles */
+        /* Custom Modal/Message Box */
         #custom-modal {
             position: fixed;
             inset: 0;
@@ -788,7 +811,15 @@
                 </div>
             </div>
 
-            <!-- Cart Link - Updated to redirect to cart.php and removed item count -->
+            <!-- Products Button -->
+            <a href="products.php" class="products-btn" data-en="Products" data-es="Productos">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+                <span class="hidden md:inline" data-en="Products" data-es="Productos">Products</span>
+            </a>
+
+            <!-- Cart Link -->
             <a href="cart.php" class="nav-link cart">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -1192,7 +1223,7 @@
         customModal.classList.add('hidden');
     }
 
-    // Add logout functionality
+    // UPDATED: Add logout functionality with redirect to main_page/Main_Page
     function handleLogout() {
         // Close the account dropdown
         accountModal.classList.add('hidden');
@@ -1204,12 +1235,11 @@
         // In a real application, you would:
         // 1. Clear session/tokens
         // 2. Make API call to logout
-        // 3. Redirect to login page
+        // 3. Redirect to main page
         
-        // Simulate redirect after 2 seconds
+        // Redirect to main_page/Main_Page after 2 seconds
         setTimeout(() => {
-            // window.location.href = '../login.php'; // Uncomment for actual redirect
-            showModal('Redirect', 'You would be redirected to the login page.');
+            window.location.href = 'main_page/Main_Page.html';
         }, 2000);
     }
 

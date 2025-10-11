@@ -2,6 +2,12 @@
 // phone.php - Voltra Phone Products Page
 session_start();
 
+// Check if user is logged in
+if (!isset($_SESSION['logged_in']) || !$_SESSION['logged_in']) {
+    header('Location: login.php');
+    exit;
+}
+
 // Database configuration for XAMPP
 $host = 'localhost';
 $dbname = 'voltra_db';
@@ -178,6 +184,12 @@ ksort($brands);
 ksort($processors);
 ksort($rams);
 ksort($storages);
+
+// Get user info for display
+$user_id = $_SESSION['user_id'] ?? null;
+$user_email = $_SESSION['user_email'] ?? 'User';
+$logged_in = isset($_SESSION['logged_in']) && $_SESSION['logged_in'];
+$cart_count = array_sum(array_column($_SESSION['cart'], 'quantity'));
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -195,16 +207,15 @@ ksort($storages);
         }
 
         body {
-            background-color: #f8fafc;
-            color: #334155;
+            background-color: #0f172a;
+            color: #f1f5f9;
             line-height: 1.6;
         }
 
         .header {
-            background: white;
-            border-bottom: 1px solid #e5e7eb;
+            background-color: #1e293b;
             padding: 1rem 0;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
             position: sticky;
             top: 0;
             z-index: 100;
@@ -214,23 +225,16 @@ ksort($storages);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 0 1rem;
+            padding: 0 20px;
         }
 
         .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #2563eb;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .logo i {
             font-size: 1.5rem;
+            font-weight: bold;
+            color: #3b82f6;
+            text-decoration: none;
         }
 
         .search-container {
@@ -243,18 +247,16 @@ ksort($storages);
         .search-input {
             width: 100%;
             padding: 0.75rem 1rem 0.75rem 3rem;
-            border: 1px solid #d1d5db;
+            border: 1px solid #475569;
             border-radius: 8px;
             font-size: 0.9rem;
-            background: #f9fafb;
-            transition: all 0.2s ease;
+            background: #334155;
+            color: #f1f5f9;
+            outline: none;
         }
 
         .search-input:focus {
-            outline: none;
-            border-color: #2563eb;
-            background: white;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            border-color: #3b82f6;
         }
 
         .search-icon {
@@ -262,7 +264,7 @@ ksort($storages);
             left: 1rem;
             top: 50%;
             transform: translateY(-50%);
-            color: #6b7280;
+            color: #94a3b8;
         }
 
         .header-actions {
@@ -275,15 +277,9 @@ ksort($storages);
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            color: #374151;
+            color: #f1f5f9;
             text-decoration: none;
             font-size: 0.9rem;
-            transition: color 0.2s ease;
-            position: relative;
-        }
-
-        .header-action:hover {
-            color: #2563eb;
         }
 
         .cart-count, .wishlist-count {
@@ -302,29 +298,25 @@ ksort($storages);
 
         .container {
             display: flex;
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 2rem auto;
-            padding: 0 1rem;
+            padding: 0 20px;
             gap: 2rem;
         }
 
         .sidebar {
-            flex: 0 0 280px;
-            background: white;
+            flex: 0 0 300px;
+            background-color: #1e293b;
             border-radius: 12px;
             padding: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
             height: fit-content;
             position: sticky;
             top: 100px;
         }
 
         .sidebar h2 {
-            font-size: 1.25rem;
+            color: #f1f5f9;
             margin-bottom: 1rem;
-            color: #1e293b;
-            padding-bottom: 0.75rem;
-            border-bottom: 1px solid #e2e8f0;
         }
 
         .selected-filters-display {
@@ -348,37 +340,63 @@ ksort($storages);
 
         .filter-group {
             margin-bottom: 1.5rem;
-            border-bottom: 1px solid #f1f5f9;
-            padding-bottom: 1rem;
-        }
-
-        .filter-group:last-child {
-            border-bottom: none;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            overflow: hidden;
         }
 
         .filter-title {
+            background-color: #334155;
+            padding: 1rem;
+            margin: 0;
+            cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-size: 1rem;
             font-weight: 600;
-            color: #334155;
-            cursor: pointer;
-            margin-bottom: 0.75rem;
+            transition: background-color 0.2s;
         }
 
-        .filter-title i {
-            transition: transform 0.3s;
-            font-size: 0.8rem;
-            color: #64748b;
+        .filter-title:hover {
+            background-color: #475569;
         }
 
         .filter-content {
-            display: none;
+            padding: 1rem;
+            background-color: #1e293b;
         }
 
-        .filter-content.active {
+        .price-inputs-container {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .price-input-wrapper {
+            flex: 1;
+        }
+
+        .price-input-wrapper label {
             display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #f1f5f9;
+        }
+
+        .price-text-input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #475569;
+            border-radius: 4px;
+            background-color: #0f172a;
+            color: #f1f5f9;
+            font-size: 0.9rem;
+        }
+
+        .price-text-input:focus {
+            outline: none;
+            border-color: #3b82f6;
         }
 
         .filter-group label {
@@ -390,42 +408,17 @@ ksort($storages);
             cursor: pointer;
             padding: 4px 0;
             transition: color 0.2s;
+            color: #f1f5f9;
         }
 
         .filter-group label:hover {
-            color: #2563eb;
+            color: #3b82f6;
         }
 
         .filter-group input[type="checkbox"] {
             width: 16px;
             height: 16px;
-            accent-color: #2563eb;
-        }
-
-        .price-inputs-container {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .price-input-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .price-input-wrapper label {
-            font-size: 0.85rem;
-            color: #64748b;
-            font-weight: 500;
-        }
-
-        .price-text-input {
-            padding: 8px 12px;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            width: 100%;
+            accent-color: #3b82f6;
         }
 
         .product-grid {
@@ -433,23 +426,17 @@ ksort($storages);
         }
 
         .product-grid-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-            background: white;
-            padding: 1.25rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
         }
 
         .product-grid-header h2 {
+            color: #f1f5f9;
             font-size: 1.5rem;
-            color: #1e293b;
+            margin-bottom: 0.5rem;
         }
 
         .product-grid-header p {
-            color: #64748b;
+            color: #94a3b8;
             font-size: 0.9rem;
             display: flex;
             align-items: center;
@@ -463,17 +450,17 @@ ksort($storages);
         }
 
         .product-card {
-            background: white;
+            background-color: #1e293b;
             border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s, box-shadow 0.3s;
+            padding: 1.25rem;
+            transition: all 0.3s ease;
+            border: 1px solid #334155;
             position: relative;
         }
 
         .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
         }
 
         .best-seller {
@@ -493,8 +480,8 @@ ksort($storages);
             position: absolute;
             top: 10px;
             right: 10px;
-            background: white;
-            border: 1px solid #e5e7eb;
+            background: #334155;
+            border: 1px solid #475569;
             border-radius: 50%;
             width: 36px;
             height: 36px;
@@ -507,51 +494,54 @@ ksort($storages);
         }
 
         .wishlist-btn:hover {
-            background: #fef2f2;
-            border-color: #fecaca;
+            background: #475569;
+            border-color: #64748b;
             transform: scale(1.1);
         }
 
         .wishlist-btn.active {
-            background: #fef2f2;
+            background: #ef4444;
             border-color: #ef4444;
-            color: #ef4444;
         }
 
         .wishlist-btn i {
             font-size: 16px;
-            color: #6b7280;
+            color: #cbd5e1;
             transition: all 0.2s ease;
         }
 
         .wishlist-btn:hover i {
-            color: #ef4444;
+            color: #f1f5f9;
         }
 
         .wishlist-btn.active i {
-            color: #ef4444;
+            color: white;
         }
 
         .product-card img {
             width: 100%;
             height: 200px;
-            object-fit: cover;
-            border-bottom: 1px solid #f1f5f9;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            background-color: #0f172a;
+            padding: 1rem;
         }
 
         .image-placeholder {
             width: 100%;
             height: 200px;
-            background: #f1f5f9;
+            background: #0f172a;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #94a3b8;
-            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+            border-radius: 8px;
+            margin-bottom: 1rem;
         }
 
         .product-details {
-            padding: 1.25rem;
+            padding: 0;
         }
 
         .specs {
@@ -562,8 +552,8 @@ ksort($storages);
         }
 
         .spec-tag {
-            background: #e0f2fe;
-            color: #0369a1;
+            background: #1e40af;
+            color: #dbeafe;
             font-size: 0.75rem;
             padding: 2px 6px;
             border-radius: 4px;
@@ -578,22 +568,22 @@ ksort($storages);
             justify-content: space-between;
             font-size: 0.85rem;
             margin-bottom: 4px;
-            color: #64748b;
+            color: #cbd5e1;
         }
 
         .phone-spec .label {
             font-weight: 500;
-            color: #475569;
+            color: #94a3b8;
         }
 
         .phone-spec .value {
-            color: #1e293b;
+            color: #f1f5f9;
             font-weight: 600;
         }
 
         .brand {
             font-size: 0.85rem;
-            color: #64748b;
+            color: #94a3b8;
             font-weight: 500;
             margin-bottom: 4px;
         }
@@ -601,7 +591,7 @@ ksort($storages);
         .product-name {
             font-size: 1.1rem;
             font-weight: 600;
-            color: #1e293b;
+            color: #f1f5f9;
             margin-bottom: 8px;
             line-height: 1.3;
         }
@@ -612,7 +602,7 @@ ksort($storages);
             gap: 6px;
             margin-bottom: 8px;
             font-size: 0.85rem;
-            color: #64748b;
+            color: #94a3b8;
         }
 
         .rating-stars {
@@ -622,7 +612,7 @@ ksort($storages);
         .price {
             font-size: 1.25rem;
             font-weight: 700;
-            color: #1e293b;
+            color: #3b82f6;
             margin-bottom: 6px;
         }
 
@@ -633,7 +623,7 @@ ksort($storages);
         }
 
         .add-to-cart-btn {
-            background: #2563eb;
+            background: #3b82f6;
             color: white;
             border: none;
             padding: 10px 16px;
@@ -650,28 +640,28 @@ ksort($storages);
         }
 
         .add-to-cart-btn:hover {
-            background: #1d4ed8;
+            background: #2563eb;
             transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
         }
 
         .no-products {
             grid-column: 1 / -1;
             text-align: center;
-            padding: 3rem;
-            background: white;
+            padding: 4rem 2rem;
+            color: #94a3b8;
+            background: #1e293b;
             border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 2px dashed #334155;
         }
 
         .no-products i {
-            color: #cbd5e1;
+            color: #475569;
             margin-bottom: 1rem;
         }
 
         .no-products h3 {
             font-size: 1.25rem;
-            color: #64748b;
+            color: #f1f5f9;
             margin-bottom: 0.5rem;
         }
 
@@ -681,7 +671,7 @@ ksort($storages);
             right: 20px;
             padding: 12px 18px;
             border-radius: 6px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
             z-index: 1000;
             animation: slideIn 0.3s ease-out;
             max-width: 280px;
@@ -692,20 +682,20 @@ ksort($storages);
         }
 
         .feedback-success {
-            background: #d1fae5;
-            color: #065f46;
+            background: #065f46;
+            color: #d1fae5;
             border-left: 4px solid #10b981;
         }
 
         .feedback-warning {
-            background: #fef3c7;
-            color: #92400e;
+            background: #92400e;
+            color: #fef3c7;
             border-left: 4px solid #f59e0b;
         }
 
         .feedback-error {
-            background: #fee2e2;
-            color: #dc2626;
+            background: #7f1d1d;
+            color: #fee2e2;
             border-left: 4px solid #ef4444;
         }
 
@@ -756,10 +746,7 @@ ksort($storages);
 <body>
     <header class="header">
         <div class="header-container">
-            <a href="index.php" class="logo">
-                <i class="fas fa-bolt"></i>
-                Voltra
-            </a>
+            <a href="index.php" class="logo">Voltra</a>
             
             <div class="search-container">
                 <i class="fas fa-search search-icon"></i>
@@ -771,22 +758,34 @@ ksort($storages);
             </div>
             
             <div class="header-actions">
+                <?php if ($logged_in): ?>
+                    <div style="color: #f1f5f9;">
+                        <i class="fas fa-user"></i>
+                        Welcome, <?php echo escape_html($user_email); ?>
+                    </div>
+                    <a href="logout.php" class="header-action">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </a>
+                <?php else: ?>
+                    <a href="login.php" class="header-action">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
+                    </a>
+                <?php endif; ?>
+                
                 <a href="wishlist.php" class="header-action">
                     <i class="fas fa-heart"></i>
-                    <span>Wishlist</span>
+                    Wishlist
                     <?php if (count($_SESSION['wishlist']) > 0): ?>
                         <span class="wishlist-count"><?php echo count($_SESSION['wishlist']); ?></span>
                     <?php endif; ?>
                 </a>
+                
                 <a href="cart.php" class="header-action">
                     <i class="fas fa-shopping-cart"></i>
-                    <span>Cart</span>
-                    <?php 
-                    $cart_count = 0;
-                    foreach ($_SESSION['cart'] as $item) {
-                        $cart_count += $item['quantity'];
-                    }
-                    if ($cart_count > 0): ?>
+                    Cart
+                    <?php if ($cart_count > 0): ?>
                         <span class="cart-count"><?php echo $cart_count; ?></span>
                     <?php endif; ?>
                 </a>
@@ -802,9 +801,9 @@ ksort($storages);
             </div>
             
             <!-- Price Filter -->
-            <div class="filter-group text-input-filter-group">
-                <h3 class="filter-title">Price <i class="fas fa-chevron-up"></i></h3>
-                <div class="filter-content price-input-content active">
+            <div class="filter-group">
+                <h3 class="filter-title">Price</h3>
+                <div class="filter-content">
                     <div class="price-inputs-container">
                         <div class="price-input-wrapper">
                             <label for="minPrice">Min Price ($)</label>
@@ -820,8 +819,8 @@ ksort($storages);
 
             <!-- Brand Filter -->
             <?php if (!empty($brands)): ?>
-            <div class="filter-group collapsible">
-                <h3 class="filter-title">Brand <i class="fas fa-chevron-down"></i></h3>
+            <div class="filter-group">
+                <h3 class="filter-title">Brand</h3>
                 <div class="filter-content">
                     <?php foreach ($brands as $brand => $value): ?>
                         <label><input type="checkbox" data-filter-type="brand" value="<?php echo escape_html($brand); ?>"> <?php echo escape_html($brand); ?></label>
@@ -832,8 +831,8 @@ ksort($storages);
 
             <!-- Processor Filter -->
             <?php if (!empty($processors)): ?>
-            <div class="filter-group collapsible">
-                <h3 class="filter-title">Processor <i class="fas fa-chevron-down"></i></h3>
+            <div class="filter-group">
+                <h3 class="filter-title">Processor</h3>
                 <div class="filter-content">
                     <?php foreach ($processors as $processor => $value): ?>
                         <label><input type="checkbox" data-filter-type="processor" value="<?php echo escape_html($processor); ?>"> <?php echo escape_html($processor); ?></label>
@@ -844,8 +843,8 @@ ksort($storages);
 
             <!-- RAM Filter -->
             <?php if (!empty($rams)): ?>
-            <div class="filter-group collapsible">
-                <h3 class="filter-title">RAM <i class="fas fa-chevron-down"></i></h3>
+            <div class="filter-group">
+                <h3 class="filter-title">RAM</h3>
                 <div class="filter-content">
                     <?php foreach ($rams as $ram => $value): ?>
                         <label><input type="checkbox" data-filter-type="ram" value="<?php echo escape_html($ram); ?>"> <?php echo escape_html($ram); ?></label>
@@ -856,8 +855,8 @@ ksort($storages);
 
             <!-- Storage Filter -->
             <?php if (!empty($storages)): ?>
-            <div class="filter-group collapsible">
-                <h3 class="filter-title">Storage <i class="fas fa-chevron-down"></i></h3>
+            <div class="filter-group">
+                <h3 class="filter-title">Storage</h3>
                 <div class="filter-content">
                     <?php foreach ($storages as $storage => $value): ?>
                         <label><input type="checkbox" data-filter-type="storage" value="<?php echo escape_html($storage); ?>"> <?php echo escape_html($storage); ?></label>
@@ -997,19 +996,6 @@ ksort($storages);
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Initialize filter toggles
-            const filterTitles = document.querySelectorAll('.filter-title');
-            filterTitles.forEach(title => {
-                title.addEventListener('click', function() {
-                    const content = this.nextElementSibling;
-                    const icon = this.querySelector('i');
-                    
-                    content.classList.toggle('active');
-                    icon.classList.toggle('fa-chevron-down');
-                    icon.classList.toggle('fa-chevron-up');
-                });
-            });
-
             // Cart and wishlist functionality
             const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
             const cartCountElement = document.querySelector('.cart-count');
@@ -1055,6 +1041,15 @@ ksort($storages);
                     if (data.success) {
                         if (cartCountElement) {
                             cartCountElement.textContent = data.cart_count;
+                        } else {
+                            // Create cart count element if it doesn't exist
+                            const cartLink = document.querySelector('a[href="cart.php"]');
+                            if (cartLink && data.cart_count > 0) {
+                                const countSpan = document.createElement('span');
+                                countSpan.className = 'cart-count';
+                                countSpan.textContent = data.cart_count;
+                                cartLink.appendChild(countSpan);
+                            }
                         }
                         showFeedback(productName + ' added to cart!', 'success');
                     }

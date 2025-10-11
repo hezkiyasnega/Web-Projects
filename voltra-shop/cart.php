@@ -1,9 +1,52 @@
 <?php
+// Enable error reporting
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 // Include the database connection file
 require_once "db_connect.php";
 
-// Initialize cart from session
+// Start session
 session_start();
+
+// Check if user is logged in
+$user_id = $_SESSION['user_id'] ?? null;
+$logged_in = $_SESSION['logged_in'] ?? false;
+
+// For now, use session cart for both guests and logged-in users
+if (!isset($_SESSION['cart'])) {
+    $_SESSION['cart'] = [];
+}
+
+$cart_items = $_SESSION['cart'];
+
+// Fetch product images from database for cart items
+if (!empty($cart_items)) {
+    $product_ids = array_column($cart_items, 'id');
+    $placeholders = str_repeat('?,', count($product_ids) - 1) . '?';
+    
+    $stmt = $conn->prepare("SELECT id, image_url FROM products WHERE id IN ($placeholders)");
+    $stmt->bind_param(str_repeat('i', count($product_ids)), ...$product_ids);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    
+    $product_images = [];
+    while ($row = $result->fetch_assoc()) {
+        $product_images[$row['id']] = $row['image_url'];
+    }
+    $stmt->close();
+    
+    // Add images to cart items
+    foreach ($cart_items as &$item) {
+        $item['image'] = $product_images[$item['id']] ?? '';
+    }
+}
+
+// Calculate cart totals
+$cart_count = array_sum(array_column($cart_items, 'quantity'));
+$cart_total = array_sum(array_map(function($item) {
+    return $item['price'] * $item['quantity'];
+}, $cart_items));
 
 // Handle cart actions
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -13,13 +56,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     switch ($action) {
         case 'update':
             $quantity = $_POST['quantity'] ?? 1;
+            
             foreach ($_SESSION['cart'] as &$item) {
                 if ($item['id'] == $product_id) {
                     if ($quantity <= 0) {
+                        // Remove item
                         $_SESSION['cart'] = array_filter($_SESSION['cart'], function($item) use ($product_id) {
                             return $item['id'] != $product_id;
                         });
                     } else {
+                        // Update quantity
                         $item['quantity'] = $quantity;
                     }
                     break;
@@ -38,8 +84,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             break;
             
         case 'checkout':
-            // Save order to database
-            if (!empty($_SESSION['cart'])) {
+            // Check if user is logged in
+            if (!$logged_in || !$user_id) {
+                $_SESSION['checkout_redirect'] = true;
+                $_SESSION['cart_items'] = $cart_items; // Save cart for after login
+                header('Location: login.php?redirect=checkout');
+                exit;
+            }
+            
+            // Proceed with checkout for logged-in users
+            if (!empty($cart_items)) {
                 try {
                     // Check database connection
                     if (!$conn) {
@@ -49,52 +103,65 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     // Start transaction
                     $conn->begin_transaction();
                     
-                    // Create orders table if it doesn't exist
-                    $createTableSQL = "
-                    CREATE TABLE IF NOT EXISTS orders (
-                        id INT AUTO_INCREMENT PRIMARY KEY,
-                        order_number VARCHAR(50) UNIQUE NOT NULL,
-                        customer_name VARCHAR(100) DEFAULT 'Guest',
-                        customer_email VARCHAR(100) DEFAULT 'guest@example.com',
-                        total_amount DECIMAL(10,2) NOT NULL,
-                        order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                        status VARCHAR(20) DEFAULT 'completed'
-                    )";
+                    // Check if orders table has user_id column, if not add it
+                    $checkColumnSQL = "SHOW COLUMNS FROM orders LIKE 'user_id'";
+                    $columnExists = $conn->query($checkColumnSQL)->num_rows > 0;
                     
-                    if (!$conn->query($createTableSQL)) {
-                        throw new Exception("Failed to create orders table");
+                    if (!$columnExists) {
+                        $alterTableSQL = "ALTER TABLE orders ADD COLUMN user_id INT NOT NULL AFTER id";
+                        if (!$conn->query($alterTableSQL)) {
+                            throw new Exception("Failed to add user_id column to orders table");
+                        }
                     }
                     
-                    // Create order_items table if it doesn't exist
-                    $createItemsTableSQL = "
-                    CREATE TABLE IF NOT EXISTS order_items (
-                        id INT AUTO_INCREMENT PRIMARY KEY,
-                        order_id INT,
-                        product_id INT,
-                        product_name VARCHAR(255) NOT NULL,
-                        quantity INT NOT NULL,
-                        unit_price DECIMAL(10,2) NOT NULL,
-                        FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
-                    )";
+                    // Check if order_items table exists, create if not
+                    $checkItemsTableSQL = "SHOW TABLES LIKE 'order_items'";
+                    $itemsTableExists = $conn->query($checkItemsTableSQL)->num_rows > 0;
                     
-                    if (!$conn->query($createItemsTableSQL)) {
-                        throw new Exception("Failed to create order_items table");
+                    if (!$itemsTableExists) {
+                        $createItemsTableSQL = "
+                        CREATE TABLE order_items (
+                            id INT AUTO_INCREMENT PRIMARY KEY,
+                            order_id INT,
+                            product_id INT,
+                            product_name VARCHAR(255) NOT NULL,
+                            quantity INT NOT NULL,
+                            unit_price DECIMAL(10,2) NOT NULL
+                        )";
+                        
+                        if (!$conn->query($createItemsTableSQL)) {
+                            throw new Exception("Failed to create order_items table");
+                        }
                     }
                     
                     // Generate unique order number
                     $order_number = 'ORD-' . date('Ymd-His') . '-' . rand(1000, 9999);
                     $total_amount = array_sum(array_map(function($item) {
                         return $item['price'] * $item['quantity'];
-                    }, $_SESSION['cart']));
+                    }, $cart_items));
                     
-                    // Insert order
-                    $orderSQL = "INSERT INTO orders (order_number, total_amount) VALUES (?, ?)";
+                    // Get real user info from database
+                    $user_stmt = $conn->prepare("SELECT email, name FROM users WHERE id = ?");
+                    $user_stmt->bind_param("i", $user_id);
+                    $user_stmt->execute();
+                    $user_result = $user_stmt->get_result();
+                    
+                    if ($user_row = $user_result->fetch_assoc()) {
+                        $customer_email = $user_row['email'];
+                        $customer_name = $user_row['name'] ?? explode('@', $customer_email)[0];
+                    } else {
+                        throw new Exception("User not found");
+                    }
+                    $user_stmt->close();
+                    
+                    // Insert order with real user data
+                    $orderSQL = "INSERT INTO orders (user_id, order_number, customer_name, customer_email, total_amount) VALUES (?, ?, ?, ?, ?)";
                     $orderStmt = $conn->prepare($orderSQL);
                     if (!$orderStmt) {
                         throw new Exception("Failed to prepare order statement");
                     }
                     
-                    $orderStmt->bind_param("sd", $order_number, $total_amount);
+                    $orderStmt->bind_param("isssd", $user_id, $order_number, $customer_name, $customer_email, $total_amount);
                     if (!$orderStmt->execute()) {
                         throw new Exception("Failed to execute order insertion");
                     }
@@ -107,7 +174,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         throw new Exception("Failed to prepare items statement");
                     }
                     
-                    foreach ($_SESSION['cart'] as $item) {
+                    foreach ($cart_items as $item) {
                         $itemStmt->bind_param("iisid", $order_id, $item['id'], $item['name'], $item['quantity'], $item['price']);
                         if (!$itemStmt->execute()) {
                             throw new Exception("Failed to execute item insertion");
@@ -123,7 +190,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     // Set success message
                     $_SESSION['order_success'] = [
                         'order_number' => $order_number,
-                        'total_amount' => $total_amount
+                        'total_amount' => $total_amount,
+                        'customer_email' => $customer_email
                     ];
                     
                 } catch (Exception $e) {
@@ -131,7 +199,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($conn) {
                         $conn->rollback();
                     }
-                    $_SESSION['order_error'] = "Failed to process order. Please try again.";
+                    $_SESSION['order_error'] = "Failed to process order. Please try again. Error: " . $e->getMessage();
                 }
             } else {
                 $_SESSION['order_error'] = "Cart is empty!";
@@ -144,17 +212,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Location: ' . $_SERVER['PHP_SELF']);
     exit;
 }
-
-// Initialize empty cart if not set
-if (!isset($_SESSION['cart'])) {
-    $_SESSION['cart'] = [];
-}
-
-// Calculate cart totals
-$cart_count = array_sum(array_column($_SESSION['cart'], 'quantity'));
-$cart_total = array_sum(array_map(function($item) {
-    return $item['price'] * $item['quantity'];
-}, $_SESSION['cart']));
 
 // Check for order success message
 $order_success = $_SESSION['order_success'] ?? null;
@@ -181,16 +238,16 @@ unset($_SESSION['order_error']);
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f8f9fa;
-            color: #333;
+            background-color: #0f172a;
+            color: #f1f5f9;
             line-height: 1.6;
         }
 
         .header {
-            background: white;
-            border-bottom: 1px solid #e5e7eb;
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
             padding: 1rem 0;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
         }
 
         .header-container {
@@ -205,7 +262,7 @@ unset($_SESSION['order_error']);
         .logo {
             font-size: 1.5rem;
             font-weight: bold;
-            color: #2563eb;
+            color: #3b82f6;
             text-decoration: none;
         }
 
@@ -219,14 +276,22 @@ unset($_SESSION['order_error']);
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            color: #374151;
+            color: #f1f5f9;
             text-decoration: none;
             font-size: 0.9rem;
             transition: color 0.2s ease;
         }
 
         .header-action:hover {
-            color: #2563eb;
+            color: #3b82f6;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #f1f5f9;
+            font-size: 0.9rem;
         }
 
         .cart-count {
@@ -266,32 +331,54 @@ unset($_SESSION['order_error']);
 
         .cart-header h1 {
             font-size: 2.5rem;
-            color: #1f2937;
+            color: #f1f5f9;
             margin-bottom: 0.5rem;
         }
 
+        .login-prompt {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #f1f5f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .login-prompt a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .login-prompt a:hover {
+            text-decoration: underline;
+        }
+
         .cart-items {
-            background: white;
+            background: #1e293b;
             border-radius: 10px;
             padding: 2rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            border: 1px solid #334155;
         }
 
         .cart-summary {
-            background: white;
+            background: #1e293b;
             border-radius: 10px;
             padding: 2rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
             height: fit-content;
+            border: 1px solid #334155;
         }
 
         .product-item {
             display: grid;
-            grid-template-columns: auto 1fr auto;
+            grid-template-columns: 100px 1fr auto;
             align-items: center;
             gap: 1rem;
             padding: 1.5rem 0;
-            border-bottom: 1px solid #e5e7eb;
+            border-bottom: 1px solid #334155;
         }
 
         .product-item:last-child {
@@ -301,14 +388,16 @@ unset($_SESSION['order_error']);
         .product-checkbox {
             width: 20px;
             height: 20px;
-            accent-color: #2563eb;
+            accent-color: #3b82f6;
         }
 
         .product-image {
             width: 80px;
             height: 80px;
-            object-fit: cover;
+            object-fit: contain;
             border-radius: 8px;
+            background: #0f172a;
+            padding: 0.5rem;
         }
 
         .product-details {
@@ -320,13 +409,13 @@ unset($_SESSION['order_error']);
         .product-name {
             font-size: 1.1rem;
             font-weight: 600;
-            color: #1f2937;
+            color: #f1f5f9;
         }
 
         .product-price {
             font-size: 1.2rem;
             font-weight: bold;
-            color: #2563eb;
+            color: #3b82f6;
         }
 
         .product-actions {
@@ -342,8 +431,8 @@ unset($_SESSION['order_error']);
         }
 
         .quantity-btn {
-            background: #f3f4f6;
-            border: 1px solid #d1d5db;
+            background: #334155;
+            border: 1px solid #475569;
             width: 30px;
             height: 30px;
             border-radius: 6px;
@@ -353,21 +442,24 @@ unset($_SESSION['order_error']);
             justify-content: center;
             font-size: 1rem;
             transition: all 0.2s ease;
+            color: #f1f5f9;
         }
 
         .quantity-btn:hover {
-            background: #e5e7eb;
-            border-color: #9ca3af;
+            background: #475569;
+            border-color: #64748b;
         }
 
         .quantity-input {
             width: 50px;
             text-align: center;
             padding: 0.25rem;
-            border: 1px solid #d1d5db;
+            border: 1px solid #475569;
             border-radius: 6px;
             font-size: 0.9rem;
             font-weight: 500;
+            background: #0f172a;
+            color: #f1f5f9;
         }
 
         .remove-btn {
@@ -389,10 +481,10 @@ unset($_SESSION['order_error']);
         .summary-title {
             font-size: 1.5rem;
             font-weight: 600;
-            color: #1f2937;
+            color: #f1f5f9;
             margin-bottom: 1.5rem;
             padding-bottom: 1rem;
-            border-bottom: 2px solid #e5e7eb;
+            border-bottom: 2px solid #334155;
         }
 
         .summary-row {
@@ -404,32 +496,32 @@ unset($_SESSION['order_error']);
         }
 
         .summary-label {
-            color: #6b7280;
+            color: #94a3b8;
             font-size: 1rem;
         }
 
         .summary-value {
             font-weight: 500;
-            color: #374151;
+            color: #f1f5f9;
         }
 
         .summary-total {
-            border-top: 2px solid #e5e7eb;
+            border-top: 2px solid #334155;
             margin-top: 1rem;
             padding-top: 1rem;
             font-size: 1.3rem;
             font-weight: bold;
-            color: #1f2937;
+            color: #f1f5f9;
         }
 
         .summary-total .summary-value {
-            color: #2563eb;
+            color: #3b82f6;
             font-size: 1.4rem;
         }
 
         .checkout-btn {
             width: 100%;
-            background: #2563eb;
+            background: #3b82f6;
             color: white;
             border: none;
             padding: 15px;
@@ -442,27 +534,47 @@ unset($_SESSION['order_error']);
         }
 
         .checkout-btn:hover {
-            background: #1d4ed8;
+            background: #2563eb;
         }
 
         .checkout-btn:disabled {
-            background: #9ca3af;
+            background: #475569;
             cursor: not-allowed;
         }
 
+        .login-required {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #f1f5f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .login-required a {
+            color: #3b82f6;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .login-required a:hover {
+            text-decoration: underline;
+        }
+
         .order-error {
-            background: #fee2e2;
-            border: 1px solid #fecaca;
-            color: #dc2626;
+            background: #1e293b;
+            border: 1px solid #ef4444;
+            color: #fca5a5;
             padding: 1.5rem;
             border-radius: 8px;
             margin-bottom: 2rem;
             text-align: center;
-            border-left: 4px solid #dc2626;
+            border-left: 4px solid #ef4444;
         }
 
         .order-error h3 {
-            color: #dc2626;
+            color: #fca5a5;
             margin-bottom: 0.5rem;
             display: flex;
             align-items: center;
@@ -471,9 +583,9 @@ unset($_SESSION['order_error']);
         }
 
         .order-success {
-            background: #d1fae5;
-            border: 1px solid #a7f3d0;
-            color: #065f46;
+            background: #1e293b;
+            border: 1px solid #10b981;
+            color: #a7f3d0;
             padding: 1.5rem;
             border-radius: 8px;
             margin-bottom: 2rem;
@@ -482,7 +594,7 @@ unset($_SESSION['order_error']);
         }
 
         .order-success h3 {
-            color: #065f46;
+            color: #a7f3d0;
             margin-bottom: 1rem;
             display: flex;
             align-items: center;
@@ -492,13 +604,13 @@ unset($_SESSION['order_error']);
 
         .section-divider {
             height: 1px;
-            background: #e5e7eb;
+            background: #334155;
             margin: 2rem 0;
         }
 
         .continue-shopping {
             display: inline-block;
-            background: #6b7280;
+            background: #475569;
             color: white;
             padding: 12px 24px;
             border-radius: 6px;
@@ -511,26 +623,26 @@ unset($_SESSION['order_error']);
         }
 
         .continue-shopping:hover {
-            background: #4b5563;
+            background: #374151;
             color: white;
         }
 
         .cart-empty {
             text-align: center;
             padding: 3rem;
-            color: #6b7280;
+            color: #94a3b8;
         }
 
         .cart-empty i {
             font-size: 4rem;
-            color: #d1d5db;
+            color: #475569;
             margin-bottom: 1rem;
         }
 
         .cart-empty h3 {
             font-size: 1.5rem;
             margin-bottom: 0.5rem;
-            color: #374151;
+            color: #f1f5f9;
         }
 
         @media (max-width: 768px) {
@@ -567,8 +679,25 @@ unset($_SESSION['order_error']);
                 <a href="cart.php" class="header-action">
                     <i class="fas fa-shopping-cart"></i>
                     <span>Cart</span>
-                    <span class="cart-count"><?php echo $cart_count; ?></span>
+                    <?php if ($cart_count > 0): ?>
+                        <span class="cart-count"><?php echo $cart_count; ?></span>
+                    <?php endif; ?>
                 </a>
+                <?php if ($logged_in): ?>
+                    <div class="user-info">
+                        <i class="fas fa-user"></i>
+                        <span>Welcome, <?php echo htmlspecialchars($_SESSION['user_email'] ?? 'User'); ?></span>
+                    </div>
+                    <a href="logout.php" class="header-action">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                <?php else: ?>
+                    <a href="login.php" class="header-action">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Login</span>
+                    </a>
+                <?php endif; ?>
             </div>
         </div>
     </header>
@@ -576,6 +705,12 @@ unset($_SESSION['order_error']);
     <!-- Cart Page Content -->
     <div class="cart-header">
         <h1>Your Cart</h1>
+        <?php if (!$logged_in): ?>
+            <div class="login-prompt">
+                <i class="fas fa-info-circle"></i>
+                You are shopping as a guest. <a href="login.php">Sign in</a> to save your cart and complete your purchase.
+            </div>
+        <?php endif; ?>
     </div>
 
     <div class="cart-container">
@@ -593,13 +728,14 @@ unset($_SESSION['order_error']);
                 <h3><i class="fas fa-check-circle"></i> Order Successful!</h3>
                 <p><strong>Order Number:</strong> <?php echo htmlspecialchars($order_success['order_number']); ?></p>
                 <p><strong>Total Amount:</strong> $<?php echo number_format($order_success['total_amount'] * 1.1, 2); ?></p>
+                <p><strong>Confirmation sent to:</strong> <?php echo htmlspecialchars($order_success['customer_email']); ?></p>
                 <p>Thank you for your purchase! Your order has been processed successfully.</p>
             </div>
         <?php endif; ?>
 
         <!-- Cart Items -->
         <div class="cart-items">
-            <?php if (empty($_SESSION['cart'])): ?>
+            <?php if (empty($cart_items)): ?>
                 <div class="cart-empty">
                     <i class="fas fa-shopping-cart"></i>
                     <h3>Your cart is empty</h3>
@@ -607,12 +743,17 @@ unset($_SESSION['order_error']);
                     <a href="products.php" class="continue-shopping">Continue Shopping</a>
                 </div>
             <?php else: ?>
-                <?php foreach ($_SESSION['cart'] as $item): ?>
+                <?php foreach ($cart_items as $item): ?>
                 <div class="product-item">
-                    <input type="checkbox" class="product-checkbox" checked>
-                    <img src="<?php echo htmlspecialchars($item['image']); ?>" 
-                         alt="<?php echo htmlspecialchars($item['name']); ?>" 
-                         class="product-image">
+                    <?php if (!empty($item['image'])): ?>
+                        <img src="<?php echo htmlspecialchars($item['image']); ?>" 
+                             alt="<?php echo htmlspecialchars($item['name']); ?>" 
+                             class="product-image">
+                    <?php else: ?>
+                        <div class="product-image" style="display: flex; align-items: center; justify-content: center; background: #0f172a;">
+                            <i class="fas fa-image" style="color: #475569; font-size: 1.5rem;"></i>
+                        </div>
+                    <?php endif; ?>
                     <div class="product-details">
                         <div class="product-name"><?php echo htmlspecialchars($item['name']); ?></div>
                         <div class="product-price">$<?php echo number_format($item['price'], 2); ?></div>
@@ -631,11 +772,21 @@ unset($_SESSION['order_error']);
                     </div>
                 </div>
                 <?php endforeach; ?>
+                
+                <!-- Clear Cart Button -->
+                <div style="text-align: center; margin-top: 2rem;">
+                    <form method="POST" style="display: inline;">
+                        <input type="hidden" name="action" value="clear">
+                        <button type="submit" class="remove-btn" style="background: #6b7280;">
+                            <i class="fas fa-trash"></i> Clear Entire Cart
+                        </button>
+                    </form>
+                </div>
             <?php endif; ?>
         </div>
 
         <!-- Cart Summary -->
-        <?php if (!empty($_SESSION['cart'])): ?>
+        <?php if (!empty($cart_items)): ?>
             <div class="cart-summary">
                 <div class="summary-title">Order Summary</div>
                 
@@ -659,12 +810,22 @@ unset($_SESSION['order_error']);
                     <span class="summary-value">$<?php echo number_format($cart_total * 1.1, 2); ?></span>
                 </div>
                 
-                <form method="POST">
-                    <input type="hidden" name="action" value="checkout">
-                    <button type="submit" class="checkout-btn">
-                        Proceed to Checkout
+                <?php if (!$logged_in): ?>
+                    <div class="login-required">
+                        <i class="fas fa-exclamation-circle"></i>
+                        Please <a href="login.php?redirect=checkout">login</a> to proceed with checkout.
+                    </div>
+                    <button type="button" class="checkout-btn" disabled style="background: #475569;">
+                        Login to Checkout
                     </button>
-                </form>
+                <?php else: ?>
+                    <form method="POST">
+                        <input type="hidden" name="action" value="checkout">
+                        <button type="submit" class="checkout-btn">
+                            Proceed to Checkout
+                        </button>
+                    </form>
+                <?php endif; ?>
                 
                 <div class="section-divider"></div>
                 
